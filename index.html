@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 완주교육지원청 교육장배 육상경기대회</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f2f5;display:flex;justify-content:center;}
+.app{width:100%;max-width:420px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:#fff;min-height:100vh;}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(155deg,#185FA5 0%,#0C447C 55%,#042C53 100%);padding:28px 18px 24px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.hbadge{display:inline-block;background:rgba(255,255,255,0.15);color:#B5D4F4;font-size:11px;font-weight:500;padding:3px 11px;border-radius:18px;margin-bottom:12px;}
+.htitle{color:#fff;font-size:22px;font-weight:600;line-height:1.35;margin-bottom:5px;}
+.hsub{color:#85B7EB;font-size:12px;margin-bottom:16px;}
+.hchips{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
+.hchip{background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.2);color:#fff;font-size:11px;padding:5px 9px;border-radius:16px;display:flex;align-items:center;gap:4px;}
+.hchip i{font-size:12px;color:#85B7EB;}
+
+/* ── Nav ── */
+nav{display:flex;background:#fff;border-bottom:1px solid #e8eaed;overflow-x:auto;position:sticky;top:0;z-index:100;}
+.nb{flex:1;min-width:64px;padding:9px 3px;font-size:10px;font-weight:500;color:#6b7280;border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;}
+.nb i{font-size:16px;}
+.nb.on{color:#185FA5;border-bottom-color:#185FA5;}
+.pg{display:none;}.pg.on{display:block;}
+.sec{padding:14px;border-bottom:1px solid #f0f2f5;}
+.sec:last-child{border-bottom:none;}
+.sttl{font-size:11px;font-weight:600;color:#6b7280;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.sttl i{font-size:13px;color:#378ADD;}
+
+/* ── Stats ── */
+.sr{display:flex;gap:7px;}
+.sb{flex:1;background:#f8f9fb;border-radius:10px;padding:10px;text-align:center;border:1px solid #edf0f4;}
+.sn{font-size:22px;font-weight:700;color:#185FA5;line-height:1;}
+.sl{font-size:10px;color:#6b7280;margin-top:3px;}
+
+/* ── Speech ── */
+.spcard{background:#f8f9fb;border-radius:12px;border:1px solid #e8eaed;overflow:hidden;}
+.sph{background:#185FA5;padding:10px 14px;display:flex;align-items:center;gap:9px;}
+.spa{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.spw{color:#fff;font-size:13px;font-weight:600;}
+.spr{color:#85B7EB;font-size:10px;margin-top:1px;}
+.spb2{padding:12px 14px;}
+.spt{font-size:12.5px;color:#374151;line-height:1.8;max-height:140px;overflow:hidden;transition:max-height .4s ease;}
+.spt.exp{max-height:1400px;}
+.ebtn{margin-top:8px;background:none;border:1px solid #d1d5db;border-radius:8px;padding:5px 12px;font-size:12px;color:#185FA5;cursor:pointer;width:100%;font-family:inherit;}
+
+/* ── Officers ── */
+.otgl{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:1px solid #d1d5db;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:500;color:#374151;cursor:pointer;margin-bottom:7px;font-family:inherit;}
+.otgl i.ar{transition:transform .2s;font-size:14px;color:#9ca3af;}
+.otgl.open i.ar{transform:rotate(180deg);}
+.offl{display:none;flex-direction:column;gap:5px;}
+.offl.open{display:flex;}
+.oi{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;background:#f8f9fb;border-radius:8px;border:1px solid #edf0f4;}
+.or{font-size:10px;color:#185FA5;font-weight:600;min-width:66px;flex-shrink:0;padding-top:1px;line-height:1.5;}
+.on2{font-size:11px;color:#374151;line-height:1.6;}
+
+/* ── Download ── */
+.dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:#f0f6ff;border:1.5px solid #185FA5;border-radius:10px;font-size:13px;font-weight:600;color:#185FA5;cursor:pointer;width:100%;text-decoration:none;transition:background .2s;}
+.dlbtn:hover{background:#e0eefe;}
+.dlbtn i{font-size:18px;}
+
+/* ── Schedule ── */
+.sfrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.sc{padding:5px 10px;border-radius:16px;font-size:11px;font-weight:500;border:1px solid #d1d5db;background:#fff;color:#6b7280;cursor:pointer;white-space:nowrap;}
+.sc.on{background:#185FA5;color:#fff;border-color:#185FA5;}
+.stbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.stbl th{background:#f8f9fb;color:#6b7280;font-weight:600;padding:6px 7px;text-align:left;font-size:10px;border-bottom:1px solid #edf0f4;}
+.stbl td{padding:6px 7px;border-bottom:1px solid #f0f2f5;color:#374151;vertical-align:middle;}
+.stbl tr:last-child td{border-bottom:none;}
+.tag{display:inline-block;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:500;}
+.tk{background:#dbeafe;color:#1e40af;}
+.tf{background:#dcfce7;color:#166534;}
+.tp{background:#f3f4f6;color:#374151;}
+.tq{background:#fef3c7;color:#92400e;}
+
+/* ── 종목+선수 통합 필터 ── */
+.fg{margin-bottom:9px;}
+.fl{font-size:10px;color:#6b7280;font-weight:600;margin-bottom:5px;letter-spacing:.3px;}
+.frow{display:flex;gap:4px;flex-wrap:wrap;}
+.fc{padding:4px 9px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid #d1d5db;background:#fff;color:#6b7280;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .15s;}
+.fc.on{background:#185FA5;color:#fff;border-color:#185FA5;}
+
+/* ── 종목 카드 그리드 ── */
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;}
+.ev-card{border-radius:12px;border:2px solid #e5e7eb;padding:12px 10px 10px;cursor:pointer;background:#fff;transition:all .18s;position:relative;overflow:hidden;}
+.ev-card:hover{border-color:#378ADD;background:#f0f6ff;}
+.ev-card.selected{border-color:#185FA5;background:#185FA5;}
+.ev-card.selected .ec-name{color:#fff;}
+.ev-card.selected .ec-meta{color:rgba(255,255,255,0.8);}
+.ev-card.selected .ec-count{background:rgba(255,255,255,0.25);color:#fff;}
+.ec-name{font-size:16px;font-weight:700;color:#111827;margin-bottom:3px;}
+.ec-meta{font-size:10px;color:#6b7280;line-height:1.5;}
+.ec-count{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:600;background:#f0f6ff;color:#185FA5;}
+.ec-type{position:absolute;top:8px;right:8px;padding:2px 6px;border-radius:6px;font-size:9px;font-weight:600;}
+.ec-type-t{background:#dbeafe;color:#1e40af;}
+.ec-type-f{background:#dcfce7;color:#166534;}
+
+/* ── 선수 패널 (종목 선택시 슬라이드다운) ── */
+.player-panel{overflow:hidden;max-height:0;transition:max-height .35s ease;margin-top:0;}
+.player-panel.open{max-height:2000px;}
+.pp-header{background:#185FA5;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.pp-title{color:#fff;font-size:13px;font-weight:700;}
+.pp-count{color:#B5D4F4;font-size:11px;}
+.pp-sex-tabs{display:flex;gap:0;border-bottom:1px solid #e5e7eb;background:#f8f9fb;}
+.pp-stab{flex:1;padding:7px;font-size:11px;font-weight:500;color:#6b7280;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit;}
+.pp-stab.on{color:#185FA5;border-bottom-color:#185FA5;font-weight:600;}
+.pp-body{padding:10px 12px;}
+.pp-search{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;margin-bottom:9px;}
+.pp-search i{font-size:14px;color:#9ca3af;flex-shrink:0;}
+.pp-search input{border:none;background:none;font-size:12px;color:#374151;flex:1;outline:none;font-family:inherit;}
+.pp-search input::placeholder{color:#9ca3af;}
+.pcard{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border-radius:9px;border:1px solid #edf0f4;margin-bottom:5px;}
+.pcard:last-child{margin-bottom:0;}
+.pav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.avm{background:#dbeafe;color:#1e3a8a;}
+.avf{background:#fce7f3;color:#9d174d;}
+.pname{font-size:13px;font-weight:600;color:#111827;}
+.pmeta{font-size:10px;color:#6b7280;margin-top:1px;}
+.pevts{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.pet{font-size:9px;padding:2px 5px;border-radius:5px;background:#f3f4f6;color:#6b7280;border:1px solid #e5e7eb;}
+.pet.cur{background:#dbeafe;color:#1e40af;border-color:#bfdbfe;}
+
+/* ── 전북기록 ── */
+.rccard{background:#f8f9fb;border-radius:12px;border:1px solid #e8eaed;overflow:hidden;}
+.rchd{background:#2d6a4f;padding:9px 13px;display:flex;align-items:center;gap:7px;}
+.rchd span{color:#fff;font-size:12px;font-weight:600;}
+.rchd i{color:#95d5b2;font-size:15px;}
+.rctabs{display:flex;border-bottom:1px solid #e8eaed;background:#fff;}
+.rctab{flex:1;padding:8px;font-size:11px;font-weight:500;color:#6b7280;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit;}
+.rctab.on{color:#2d6a4f;border-bottom-color:#2d6a4f;font-weight:600;}
+.rcbody{display:none;max-height:300px;overflow-y:auto;}
+.rcbody.on{display:block;}
+.rctbl{width:100%;border-collapse:collapse;font-size:11px;}
+.rctbl th{background:#f8f9fb;color:#6b7280;font-size:10px;font-weight:600;padding:5px 7px;border-bottom:1px solid #edf0f4;}
+.rctbl td{padding:5px 7px;border-bottom:1px solid #f0f2f5;color:#374151;}
+.rctbl tr:last-child td{border-bottom:none;}
+.rv{color:#2d6a4f;font-weight:700;}
+
+/* ── Schools ── */
+.ski{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:#f8f9fb;border-radius:8px;border:1px solid #edf0f4;}
+.cbe{display:inline-block;padding:2px 8px;border-radius:9px;font-size:10px;font-weight:600;background:#dbeafe;color:#1e40af;}
+.cbm{display:inline-block;padding:2px 8px;border-radius:9px;font-size:10px;font-weight:600;background:#dcfce7;color:#166534;}
+
+footer{background:#042C53;padding:14px 18px;text-align:center;}
+.fl2{color:#85B7EB;font-size:10px;margin-bottom:3px;}
+.fn{color:#fff;font-size:13px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hbadge">전북특별자치도완주교육지원청</div>
+  <div class="htitle">2026 교육장배<br>초중학생 육상경기대회</div>
+  <div class="hsub">실력과 바른 인성을 키우는 완주교육</div>
+  <div class="hchips">
+    <div class="hchip"><i class="ti ti-calendar"></i>2026. 6. 2.(화)</div>
+    <div class="hchip"><i class="ti ti-clock"></i>10:00~16:30</div>
+    <div class="hchip"><i class="ti ti-map-pin"></i>전북체육중고등학교</div>
+  </div>
+</div>
+
+<!-- Nav: 4탭 (종목+선수 통합) -->
+<nav>
+  <button class="nb on" onclick="showPg('ov',this)"><i class="ti ti-info-circle"></i>개요</button>
+  <button class="nb" onclick="showPg('sc',this)"><i class="ti ti-calendar-event"></i>일정</button>
+  <button class="nb" onclick="showPg('ev',this)"><i class="ti ti-run"></i>종목·선수</button>
+  <button class="nb" onclick="showPg('ru',this)"><i class="ti ti-clipboard-list"></i>대회규칙</button>
+  <button class="nb" onclick="showPg('sh',this)"><i class="ti ti-school"></i>참가교</button>
+</nav>
+
+<!-- ════════════ 개요 ════════════ -->
+<div class="pg on" id="pg-ov">
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-chart-bar"></i>참가 현황</div>
+    <div class="sr">
+      <div class="sb"><div class="sn">342</div><div class="sl">총 참가 선수</div></div>
+      <div class="sb"><div class="sn">204</div><div class="sl">초등부</div></div>
+      <div class="sb"><div class="sn">50</div><div class="sl">중등부</div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-message-quote"></i>대회사</div>
+    <div class="spcard">
+      <div class="sph"><div class="spa">조</div><div><div class="spw">조영민 교육장</div><div class="spr">전북특별자치도완주교육지원청</div></div></div>
+      <div class="spb2">
+        <div class="spt" id="spt">눈부신 태양 아래 푸른 녹음이 짙어가는 싱그러운 6월입니다. 이 활기찬 계절에 '2026. 완주교육지원청 교육장배 초중학생 육상경기대회'를 개최하게 되어 매우 뜻깊게 생각하며, 참가한 모든 선수 여러분을 온 마음으로 환영합니다.<br><br>아울러 학생들의 성장을 든든하게 지원해 주시는 교장선생님들과, 매 순간 땀방울을 함께 흘리며 지도해 주신 선생님들께 깊은 존경과 감사의 인사를 올립니다. 매년 최고의 경기 환경을 마련해 주시는 전북체육중고등학교 관계자분들과 대회의 공정함을 지켜주시는 전북육상연맹 경기위원님들께도 깊이 감사드립니다.<br><br>사랑하는 선수 여러분, 육상은 가장 정직한 스포츠입니다. 오직 나의 발과 숨소리에 집중하며 한계를 극복하는 강인한 의지의 종목입니다. 오늘 이 자리는 누구를 이기기 위한 자리라기보다, 그동안 노력해 온 나 자신을 마주하고 한 단계 더 성장하는 도전의 무대입니다.<br><br>승패를 떠나 경기의 규칙을 존중하고, 동료들과 정정당당하게 경쟁하는 스포츠맨십을 보여줄 때 여러분은 이미 빛나는 승자입니다. 우리 교육청은 여러분이 체육을 통해 건강하고 행복하게 자랄 수 있도록, 인재 발굴과 학교체육 활성화를 위해 아낌없이 지원하겠습니다.<br><br>오늘 하루, 서로를 향한 격려와 응원의 함성 속에서 정정당당하게 달리고 뛰어오르며, 이 청량한 계절의 멋진 주인공이 되기를 바랍니다. 여러분의 힘찬 도전을 응원합니다. 감사합니다.</div>
+        <button class="ebtn" id="spb" onclick="toggleSp()">전체 보기 <i class="ti ti-chevron-down"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-user-check"></i>대회 임원</div>
+    <button class="otgl" id="otgl" onclick="toggleOff()"><span>대회 임원 전체 보기</span><i class="ti ti-chevron-down ar"></i></button>
+    <div class="offl" id="offl">
+      <div class="oi"><span class="or">대 회 장</span><span class="on2">교육장 조영민</span></div>
+      <div class="oi"><span class="or">부 대 회 장</span><span class="on2">교육지원과장 강세웅</span></div>
+      <div class="oi"><span class="or">본 부 임 원</span><span class="on2">학교업무지원센터장 김숙현, 행정지원과장 김지영, 장학사 소미영·윤다정·박미정·이은숙·안숙·서혜정·송승은</span></div>
+      <div class="oi"><span class="or">대회임원장</span><span class="on2">장학사 윤용호</span></div>
+      <div class="oi"><span class="or">진 행</span><span class="on2">박상욱(이서초), 김미숙(전북체고), 이조웅(전북체고), 총무원 권수아(완주스포츠클럽)</span></div>
+      <div class="oi"><span class="or">전산기록</span><span class="on2">김진솔(군산대)</span></div>
+      <div class="oi"><span class="or">트랙심판장</span><span class="on2">박한규(전북체고)</span></div>
+      <div class="oi"><span class="or">필드심판장</span><span class="on2">이순철(전북체고)</span></div>
+      <div class="oi"><span class="or">결승심판원</span><span class="on2">정현철(전북육상연맹), 윤추호(전북육상연맹), 김다혜(삼례중앙초)</span></div>
+      <div class="oi"><span class="or">비디오판독</span><span class="on2">정재환(전라중), 정의한(익산어양중)</span></div>
+      <div class="oi"><span class="or">멀리뛰기<br>심 판 원</span><span class="on2">김대영(전북체고), 박정민(팔봉초), 김영빈(이리공고), 이경택(김제검산초), 이훈(예원예술대), 최은규(임실초), 배자권(운봉중)</span></div>
+      <div class="oi"><span class="or">높이뛰기<br>심 판 원</span><span class="on2">이우택(용봉초), 임종만(김제중), 이선희(순창북중)</span></div>
+      <div class="oi"><span class="or">투척심판원</span><span class="on2">최종범(전북체육고), 정기성(전주인봉초), 육종철(진안초)</span></div>
+      <div class="oi"><span class="or">감 찰 원</span><span class="on2">김광섭(군산시청), 김정식(군산용문초), 이향은(이리초), 남미옥(군산산북중), 강신근(남원초)</span></div>
+      <div class="oi"><span class="or">스 타 터</span><span class="on2">최성준(전북체육중), 강민혁(원광대학교)</span></div>
+      <div class="oi"><span class="or">스타터<br>코디네이터</span><span class="on2">박세근(이리동중)</span></div>
+      <div class="oi"><span class="or">소집·출발계</span><span class="on2">(소집) 강삼곤(부안동초), 이미옥(군산연맹) / (출발) 신영근(정읍동초)</span></div>
+      <div class="oi"><span class="or">의료지원</span><span class="on2">이혜정, 서해응급이송EMS</span></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-download"></i>원본 파일</div>
+    <a class="dlbtn" href="https://drive.google.com/file/d/11XUGjZ0hBV3vQQ1pzwtjO-BER2Sd9Oii/view?usp=sharing" target="_blank" rel="noopener">
+      <i class="ti ti-file-type-pdf"></i>대회 프로그램 원본 PDF 다운로드
+    </a>
+  </div>
+</div>
+
+<!-- ════════════ 일정 ════════════ -->
+<div class="pg" id="pg-sc">
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-calendar-time"></i>전체 일정 흐름</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">08:00</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#378ADD;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">사전 점검</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~09:20 · 임원 및 심판</div></div></div>
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">09:20</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#378ADD;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">임원회의</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~09:40 · 임원 및 지도교사</div></div></div>
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">09:40</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#E24B4A;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">개회식</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~10:10 · 개회선언·국민의례·대회사·선수선서</div></div></div>
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">10:10</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">오전 경기</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~12:20 · 트랙 &amp; 필드 동시 진행·시상</div></div></div>
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">12:20</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">점심 및 휴식</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~13:20 · 학교 자체 준비</div></div></div>
+      <div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">13:20</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75;margin-top:3px"></div><div style="flex:1;width:1px;background:#e5e7eb;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">오후 경기</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~14:40 · 트랙 &amp; 필드 동시 진행·시상</div></div></div>
+      <div style="display:flex;gap:10px"><div style="width:44px;flex-shrink:0;font-size:10px;font-weight:600;color:#185FA5;padding-top:3px">14:50</div><div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0"><div style="width:8px;height:8px;border-radius:50%;background:#E24B4A;margin-top:3px"></div></div><div style="padding-left:9px"><div style="font-size:13px;font-weight:600;color:#111827">폐회 및 경기장 정리</div><div style="font-size:11px;color:#6b7280;margin-top:2px">~15:30</div></div></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-list-details"></i>종목별 세부 시간표</div>
+    <div class="sfrow">
+      <button class="sc on" onclick="fSched('all',this)">전체</button>
+      <button class="sc" onclick="fSched('track',this)">트랙</button>
+      <button class="sc" onclick="fSched('field',this)">필드</button>
+      <button class="sc" onclick="fSched('am',this)">오전</button>
+      <button class="sc" onclick="fSched('pm',this)">오후</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="stbl">
+        <thead><tr><th style="width:42px">시간</th><th>종목 / 대상</th><th style="width:46px">유형</th><th style="width:46px">비고</th></tr></thead>
+        <tbody id="sb"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:9px;padding:8px 10px;background:#f8f9fb;border-radius:8px;font-size:10px;color:#6b7280;line-height:1.7;border:1px solid #edf0f4">
+      ※ 800m는 타임레이스 방식 (기록으로 순위 결정)<br>
+      ※ 트랙·필드 종목은 동시 진행되며 시정은 상황에 따라 조정될 수 있음
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ 종목 · 선수 통합 ════════════ -->
+<div class="pg" id="pg-ev">
+
+  <!-- 필터 -->
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-filter"></i>종목 선택</div>
+    <div class="fg"><div class="fl">학년 / 부별</div><div class="frow" id="gf">
+      <button class="fc on" onclick="setEF('g','all',this)">전체</button>
+      <button class="fc" onclick="setEF('g','초3',this)">초3</button>
+      <button class="fc" onclick="setEF('g','초4',this)">초4</button>
+      <button class="fc" onclick="setEF('g','초5',this)">초5</button>
+      <button class="fc" onclick="setEF('g','초6',this)">초6</button>
+      <button class="fc" onclick="setEF('g','중등',this)">중등부</button>
+    </div></div>
+    <div class="fg"><div class="fl">성별</div><div class="frow" id="sf2">
+      <button class="fc on" onclick="setEF('s','all',this)">남녀</button>
+      <button class="fc" onclick="setEF('s','남',this)">남</button>
+      <button class="fc" onclick="setEF('s','여',this)">여</button>
+    </div></div>
+    <p style="font-size:11px;color:#6b7280;margin-bottom:8px">종목 카드를 탭하면 참가 선수 목록을 확인할 수 있어요</p>
+    <!-- 종목 카드 그리드 -->
+    <div class="ev-grid" id="evGrid"></div>
+    <!-- 선수 패널 (선택된 종목) -->
+    <div class="player-panel" id="playerPanel">
+      <div class="pp-header">
+        <span class="pp-title" id="ppTitle">100m 참가 선수</span>
+        <span class="pp-count" id="ppCount"></span>
+      </div>
+      <div class="pp-sex-tabs">
+        <button class="pp-stab on" onclick="setPPSex('all',this)">전체</button>
+        <button class="pp-stab" onclick="setPPSex('male',this)">남자</button>
+        <button class="pp-stab" onclick="setPPSex('female',this)">여자</button>
+      </div>
+      <div class="pp-body">
+        <div class="pp-search"><i class="ti ti-search"></i><input type="text" id="ppSearch" placeholder="이름 또는 학교명 검색" oninput="renderPP()"></div>
+        <div id="ppList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전북 최고기록 -->
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-trophy"></i>전북 최고기록 (2026.3 기준)</div>
+    <div class="rccard">
+      <div class="rchd"><i class="ti ti-medal"></i><span>전라북도 육상 최고기록</span></div>
+      <div class="rctabs">
+        <button class="rctab on" onclick="swRec('em',this)">남초등</button>
+        <button class="rctab" onclick="swRec('ef',this)">여초등</button>
+        <button class="rctab" onclick="swRec('mm',this)">남중등</button>
+        <button class="rctab" onclick="swRec('mf',this)">여중등</button>
+      </div>
+      <div class="rcbody on" id="rec-em"><table class="rctbl"><thead><tr><th>종목</th><th>선수</th><th>소속</th><th>기록</th></tr></thead><tbody>
+        <tr><td>50m</td><td>오정현</td><td>군산시</td><td class="rv">7.36</td></tr>
+        <tr><td>80m</td><td>김병수</td><td>군산시</td><td class="rv">9.70</td></tr>
+        <tr><td>100m</td><td>최명진</td><td>이리초</td><td class="rv">12.19</td></tr>
+        <tr><td>200m</td><td>최명진</td><td>이리초</td><td class="rv">23.65</td></tr>
+        <tr><td>400m</td><td>김근홍</td><td>전주시</td><td class="rv">1:03.28</td></tr>
+        <tr><td>800m</td><td>김용수</td><td>고창봉암초</td><td class="rv">2:11.05</td></tr>
+        <tr><td>400mR</td><td>전주시</td><td>—</td><td class="rv">48.28</td></tr>
+        <tr><td>높이뛰기</td><td>최관주</td><td>군산시</td><td class="rv">1m61</td></tr>
+        <tr><td>멀리뛰기</td><td>진양태</td><td>정읍동신초</td><td class="rv">5m96</td></tr>
+        <tr><td>포환던지기</td><td>주상수</td><td>익산부송초</td><td class="rv">15m28</td></tr>
+      </tbody></table></div>
+      <div class="rcbody" id="rec-ef"><table class="rctbl"><thead><tr><th>종목</th><th>선수</th><th>소속</th><th>기록</th></tr></thead><tbody>
+        <tr><td>50m</td><td>강수희</td><td>익산시</td><td class="rv">7.74</td></tr>
+        <tr><td>80m</td><td>이춘심</td><td>김제시</td><td class="rv">10.70</td></tr>
+        <tr><td>100m</td><td>황영화</td><td>전주시</td><td class="rv">12.30</td></tr>
+        <tr><td>200m</td><td>최아영</td><td>이리동초</td><td class="rv">27.35</td></tr>
+        <tr><td>800m</td><td>이진영</td><td>익산시</td><td class="rv">2:19.35</td></tr>
+        <tr><td>400mR</td><td>전주시</td><td>—</td><td class="rv">49.81</td></tr>
+        <tr><td>높이뛰기</td><td>남혜라</td><td>김제시</td><td class="rv">1m59</td></tr>
+        <tr><td>멀리뛰기</td><td>조현주</td><td>김제시</td><td class="rv">5m56</td></tr>
+        <tr><td>포환던지기</td><td>이미나</td><td>함열초</td><td class="rv">16m79</td></tr>
+      </tbody></table></div>
+      <div class="rcbody" id="rec-mm"><table class="rctbl"><thead><tr><th>종목</th><th>선수</th><th>소속</th><th>기록</th></tr></thead><tbody>
+        <tr><td>100m</td><td>최명진</td><td>이리동중</td><td class="rv">10.74</td></tr>
+        <tr><td>200m</td><td>최명진</td><td>이리동중</td><td class="rv">22.14</td></tr>
+        <tr><td>400m</td><td>김준형</td><td>신일중</td><td class="rv">50.52</td></tr>
+        <tr><td>800m</td><td>이상민</td><td>신일중</td><td class="rv">1:56.82</td></tr>
+        <tr><td>1500m</td><td>김인중</td><td>삼례중</td><td class="rv">3:58.78</td></tr>
+        <tr><td>3000m</td><td>신영근</td><td>입암중</td><td class="rv">8:45.17</td></tr>
+        <tr><td>400mR</td><td>전주시</td><td>—</td><td class="rv">44.93</td></tr>
+        <tr><td>높이뛰기</td><td>김연재</td><td>전라중</td><td class="rv">2.00m</td></tr>
+        <tr><td>멀리뛰기</td><td>박향록</td><td>전라중</td><td class="rv">6.68m</td></tr>
+        <tr><td>세단뛰기</td><td>유규민</td><td>김제중</td><td class="rv">15.11m</td></tr>
+        <tr><td>포환던지기</td><td>전대성</td><td>익산지원중</td><td class="rv">19.56m</td></tr>
+        <tr><td>원반던지기</td><td>박용복</td><td>익산지원중</td><td class="rv">57.58m</td></tr>
+        <tr><td>창던지기</td><td>김광훈</td><td>옥구서중</td><td class="rv">62.84m</td></tr>
+      </tbody></table></div>
+      <div class="rcbody" id="rec-mf"><table class="rctbl"><thead><tr><th>종목</th><th>선수</th><th>소속</th><th>기록</th></tr></thead><tbody>
+        <tr><td>100m</td><td>김지은</td><td>전라중</td><td class="rv">12.08</td></tr>
+        <tr><td>200m</td><td>김지은</td><td>전라중</td><td class="rv">24.77</td></tr>
+        <tr><td>400m</td><td>황희나</td><td>전주중앙중</td><td class="rv">57.61</td></tr>
+        <tr><td>800m</td><td>박정숙</td><td>삼우중</td><td class="rv">2:09.29</td></tr>
+        <tr><td>1500m</td><td>박정숙</td><td>삼우중</td><td class="rv">4:24.62</td></tr>
+        <tr><td>400mR</td><td>전일여중</td><td>—</td><td class="rv">49.35</td></tr>
+        <tr><td>높이뛰기</td><td>배정희</td><td>고창여중</td><td class="rv">1.74m</td></tr>
+        <tr><td>멀리뛰기</td><td>이춘심</td><td>김제여중</td><td class="rv">5.99m</td></tr>
+        <tr><td>세단뛰기</td><td>박민희</td><td>익산중</td><td class="rv">12.27m</td></tr>
+        <tr><td>포환던지기</td><td>이미나</td><td>익산지원중</td><td class="rv">16.99m</td></tr>
+        <tr><td>원반던지기</td><td>박수진</td><td>익산지원중</td><td class="rv">43.53m</td></tr>
+        <tr><td>창던지기</td><td>이혜림</td><td>익산지원중</td><td class="rv">50.73m</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ 대회규칙 ════════════ -->
+<div class="pg" id="pg-ru">
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-users"></i>참가 자격</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="padding:10px 12px;background:#f8f9fb;border-radius:9px;border:1px solid #edf0f4;font-size:13px;color:#111827;line-height:1.7">
+        완주교육지원청 관내 초·중학교에 재학 중인 학생
+      </div>
+      <div style="padding:10px 12px;background:#fff8e1;border-radius:9px;border:1px solid #fde68a;font-size:12px;color:#92400e;line-height:1.7">
+        ※ 초등부 3학년~6학년, 중등부 1~3학년 학년별로 구분하여 참가
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-trophy"></i>시상 기준</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="padding:10px 12px;background:#f8f9fb;border-radius:9px;border:1px solid #edf0f4;font-size:12px;color:#374151;line-height:1.7">
+        각 종목·학년·성별별로 <strong style="color:#111827">1위·2위·3위</strong> 시상하며, 총 시상 인원은 186명입니다.
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:11px">
+          <thead>
+            <tr style="background:#f0f6ff">
+              <th style="padding:7px 8px;text-align:left;border-bottom:1px solid #e5e7eb;color:#1e40af;font-weight:600">종목</th>
+              <th style="padding:7px 8px;text-align:center;border-bottom:1px solid #e5e7eb;color:#1e40af;font-weight:600">대상</th>
+              <th style="padding:7px 8px;text-align:center;border-bottom:1px solid #e5e7eb;color:#1e40af;font-weight:600">학년</th>
+              <th style="padding:7px 8px;text-align:center;border-bottom:1px solid #e5e7eb;color:#1e40af;font-weight:600">시상수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">80m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">100m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">4·5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">100m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">200m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">200m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">400m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">800m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">4·5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">800m</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">멀리뛰기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">4·5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">멀리뛰기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">높이뛰기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">높이뛰기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">포환던지기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">5·6학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr style="background:#f8f9fb"><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">포환던지기</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1~3학년</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위</td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600">400mR</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">남초·여초<br>남중·여중</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">학년통합</td><td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:center">1·2·3위<br>(팀 4명)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-settings"></i>경기 운영 방식</div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+
+      <div style="border-radius:10px;overflow:hidden;border:1px solid #edf0f4">
+        <div style="background:#185FA5;padding:8px 12px;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px">
+          <i class="ti ti-run" style="font-size:14px"></i> 트랙 종목 (80m · 100m · 200m · 400m)
+        </div>
+        <div style="padding:10px 12px;background:#f8f9fb">
+          <div style="font-size:12px;color:#374151;line-height:1.75">
+            • 예선은 <strong>2조 4위</strong> 방식으로 진행 (각 조 상위 4명 결승 진출)<br>
+            • 남초 5학년 100m는 <strong>3조 2+2명</strong> 방식 적용<br>
+            • 여초 5학년 200m, 남·여중 200m 등 일부 종목은 바로 결승 진행<br>
+            • 결승은 오전 예선 종료 후 오후에 진행
+          </div>
+        </div>
+      </div>
+
+      <div style="border-radius:10px;overflow:hidden;border:1px solid #edf0f4">
+        <div style="background:#185FA5;padding:8px 12px;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px">
+          <i class="ti ti-hourglass" style="font-size:14px"></i> 800m (타임레이스)
+        </div>
+        <div style="padding:10px 12px;background:#f8f9fb">
+          <div style="font-size:12px;color:#374151;line-height:1.75">
+            • 예선·결승 구분 없이 <strong>1회 결승만 진행</strong><br>
+            • 전원 동시 출발 후 <strong>기록 순으로 순위 결정</strong> (타임레이스 방식)<br>
+            • 개인 페이스로 끝까지 완주하는 것이 중요
+          </div>
+        </div>
+      </div>
+
+      <div style="border-radius:10px;overflow:hidden;border:1px solid #edf0f4">
+        <div style="background:#166534;padding:8px 12px;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px">
+          <i class="ti ti-arrow-up" style="font-size:14px"></i> 필드 종목 (높이뛰기 · 멀리뛰기 · 포환던지기)
+        </div>
+        <div style="padding:10px 12px;background:#f8f9fb">
+          <div style="font-size:12px;color:#374151;line-height:1.75">
+            • 트랙 경기와 동시에 진행<br>
+            • 각 시도된 기록 중 <strong>최고 기록</strong>으로 순위 결정<br>
+            • 높이뛰기: 바를 건드리지 않고 넘어야 유효 기록
+          </div>
+        </div>
+      </div>
+
+      <div style="border-radius:10px;overflow:hidden;border:1px solid #edf0f4">
+        <div style="background:#7c3aed;padding:8px 12px;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px">
+          <i class="ti ti-users-group" style="font-size:14px"></i> 400mR (계주)
+        </div>
+        <div style="padding:10px 12px;background:#f8f9fb">
+          <div style="font-size:12px;color:#374151;line-height:1.75">
+            • 학교별 팀 구성 (1팀 4명, 학년 통합)<br>
+            • 초등부 남·여 / 중등부 남·여 구분 진행<br>
+            • 바통은 지정된 교환 구역 내에서 전달해야 함
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-alert-triangle"></i>실격 및 주의사항</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#fff8e1;border-radius:9px;border-left:3px solid #f59e0b">
+        <i class="ti ti-flag" style="font-size:16px;color:#b45309;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">부정 출발(파울 스타트)</strong><br>출발 신호 전 출발하면 실격 처리됩니다. 심판의 신호에 집중하세요.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#fff8e1;border-radius:9px;border-left:3px solid #f59e0b">
+        <i class="ti ti-road" style="font-size:16px;color:#b45309;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">레인 이탈</strong><br>트랙 종목에서 자신의 레인을 벗어나면 실격입니다. 레인을 확인하세요.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#fff8e1;border-radius:9px;border-left:3px solid #f59e0b">
+        <i class="ti ti-arrows-cross" style="font-size:16px;color:#b45309;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">파울 라인 침범 (필드 종목)</strong><br>멀리뛰기는 도약판 앞선을, 포환던지기는 투사 구역 경계를 넘으면 무효 시기입니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#fff8e1;border-radius:9px;border-left:3px solid #f59e0b">
+        <i class="ti ti-exchange" style="font-size:16px;color:#b45309;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">바통 교환 실수 (계주)</strong><br>400mR에서 지정된 교환 구역을 벗어나 바통을 주고받으면 실격됩니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#fef2f2;border-radius:9px;border-left:3px solid #ef4444">
+        <i class="ti ti-ban" style="font-size:16px;color:#b91c1c;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">비신사적 행위</strong><br>타 선수를 방해하거나 심판에게 항의하는 행위는 실격 또는 경고 대상입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-info-circle"></i>주요 안내사항</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-shirt" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">경기복 및 번호표</strong><br>학교 체육복 착용 권장. 배번(번호표)은 경기 전 소집 시 부착하며 경기 중 항상 정면이 보이도록 착용합니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-assembly" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">소집 및 대기</strong><br>경기 시작 전 소집 장소에서 번호 확인 후 대기하세요. 소집 시간에 늦으면 기권 처리될 수 있습니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-first-aid-kit" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">의료 지원</strong><br>부상이나 몸이 불편한 경우 즉시 본부석에 알려주세요. 의료 지원팀(이혜정, 서해응급이송EMS)이 상시 대기합니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-clock" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">시간 변경 가능</strong><br>시정(경기 시간표)은 경기 진행 상황에 따라 조정될 수 있습니다. 본부 안내방송을 주의 깊게 들어주세요.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-soup" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">점심 및 휴식</strong><br>12:20~13:20 점심시간입니다. 식사는 학교 자체 준비하며, 충분한 수분 섭취와 컨디션 유지를 권장합니다.</div>
+      </div>
+      <div style="display:flex;gap:10px;padding:9px 11px;background:#f0f6ff;border-radius:9px;border-left:3px solid #185FA5">
+        <i class="ti ti-medal" style="font-size:16px;color:#185FA5;flex-shrink:0;margin-top:1px"></i>
+        <div style="font-size:12px;color:#374151;line-height:1.7"><strong style="color:#111827">대표선수 선발</strong><br>이 대회는 전북특별자치도교육감배 육상경기대회 완주군 대표선수 선발을 겸합니다. 우수한 기록은 상위 대회 출전 기회로 이어집니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-map-pin"></i>장소 및 시설</div>
+    <div style="background:#f8f9fb;border-radius:10px;border:1px solid #edf0f4;overflow:hidden">
+      <div style="padding:12px 14px;border-bottom:1px solid #edf0f4">
+        <div style="font-size:11px;color:#6b7280;margin-bottom:3px">경기 장소</div>
+        <div style="font-size:14px;font-weight:700;color:#111827">전북체육중고등학교 운동장</div>
+      </div>
+      <div style="padding:10px 14px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span style="color:#6b7280">트랙</span>
+          <span style="color:#111827;font-weight:500">400m 표준 트랙</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span style="color:#6b7280">필드</span>
+          <span style="color:#111827;font-weight:500">멀리뛰기·높이뛰기·포환 구역 완비</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span style="color:#6b7280">본부석</span>
+          <span style="color:#111827;font-weight:500">임원회의·소집·결과 발표</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span style="color:#6b7280">의료지원</span>
+          <span style="color:#111827;font-weight:500">본부석 인근 상시 대기</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════ 참가교 ════════════ -->
+<div class="pg" id="pg-sh">
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-building"></i>초등부 참가교</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div class="ski"><span style="font-size:13px;color:#111827">봉동초</span><span class="cbe">41명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">이서초</span><span class="cbe">25명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">봉서초</span><span class="cbe">21명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">봉성초</span><span class="cbe">20명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">소양서초</span><span class="cbe">14명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">삼례중앙초</span><span class="cbe">13명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">삼례동초</span><span class="cbe">12명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">삼례초</span><span class="cbe">9명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">삼우초</span><span class="cbe">9명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">청완초</span><span class="cbe">8명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">이성초</span><span class="cbe">8명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">용봉초</span><span class="cbe">6명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">구이초</span><span class="cbe">6명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">고산초</span><span class="cbe">5명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">용진초</span><span class="cbe">5명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">상관초</span><span class="cbe">2명</span></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-building"></i>중등부 참가교</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div class="ski"><span style="font-size:13px;color:#111827">봉서중</span><span class="cbm">16명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">삼우중</span><span class="cbm">11명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">완주중</span><span class="cbm">9명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">용진중</span><span class="cbm">8명</span></div>
+      <div class="ski"><span style="font-size:13px;color:#111827">화산중</span><span class="cbm">6명</span></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="fl2">JEONBUK STATE WANJU OFFICE OF EDUCATION</div><div class="fn">전북특별자치도완주교육지원청</div></footer>
+</div>
+
+<script>
+/* ── 세부시간표 ── */
+const SCHED=[
+  {t:'10:10',ev:'200m',d:'남중',type:'track',r:'결승',p:'am'},
+  {t:'10:10',ev:'높이뛰기',d:'남초6',type:'field',r:'결승',p:'am'},
+  {t:'10:10',ev:'멀리뛰기',d:'여초5',type:'field',r:'결승',p:'am'},
+  {t:'10:10',ev:'포환던지기',d:'남중',type:'field',r:'결승',p:'am'},
+  {t:'10:15',ev:'200m',d:'여중',type:'track',r:'결승',p:'am'},
+  {t:'10:20',ev:'200m',d:'남초5',type:'track',r:'예선',p:'am'},
+  {t:'10:25',ev:'200m',d:'여초5',type:'track',r:'결승',p:'am'},
+  {t:'10:30',ev:'200m',d:'남초6',type:'track',r:'결승',p:'am'},
+  {t:'10:30',ev:'높이뛰기',d:'여초6',type:'field',r:'결승',p:'am'},
+  {t:'10:30',ev:'멀리뛰기',d:'남초5',type:'field',r:'결승',p:'am'},
+  {t:'10:35',ev:'200m',d:'여초6',type:'track',r:'예선',p:'am'},
+  {t:'10:40',ev:'100m',d:'남초4',type:'track',r:'예선',p:'am'},
+  {t:'10:45',ev:'100m',d:'여초4',type:'track',r:'예선',p:'am'},
+  {t:'10:45',ev:'포환던지기',d:'여중',type:'field',r:'결승',p:'am'},
+  {t:'10:50',ev:'100m',d:'남초5',type:'track',r:'예선',p:'am'},
+  {t:'10:50',ev:'높이뛰기',d:'남초5',type:'field',r:'결승',p:'am'},
+  {t:'10:55',ev:'100m',d:'여초5',type:'track',r:'예선',p:'am'},
+  {t:'11:00',ev:'100m',d:'남중',type:'track',r:'예선',p:'am'},
+  {t:'11:00',ev:'멀리뛰기',d:'여초4',type:'field',r:'결승',p:'am'},
+  {t:'11:10',ev:'100m',d:'남초6',type:'track',r:'예선',p:'am'},
+  {t:'11:10',ev:'높이뛰기',d:'여초5',type:'field',r:'결승',p:'am'},
+  {t:'11:15',ev:'100m',d:'여초6',type:'track',r:'예선',p:'am'},
+  {t:'11:20',ev:'80m',d:'남초3',type:'track',r:'예선',p:'am'},
+  {t:'11:20',ev:'포환던지기',d:'남초6',type:'field',r:'결승',p:'am'},
+  {t:'11:25',ev:'80m',d:'여초3',type:'track',r:'예선',p:'am'},
+  {t:'11:30',ev:'400m',d:'남중',type:'track',r:'결승',p:'am'},
+  {t:'11:30',ev:'높이뛰기',d:'남중',type:'field',r:'결승',p:'am'},
+  {t:'11:30',ev:'멀리뛰기',d:'남초4',type:'field',r:'결승',p:'am'},
+  {t:'11:35',ev:'400m',d:'여중',type:'track',r:'결승',p:'am'},
+  {t:'11:35',ev:'높이뛰기',d:'여중',type:'field',r:'결승',p:'am'},
+  {t:'11:40',ev:'800m',d:'남초4',type:'track',r:'결승',p:'am'},
+  {t:'11:40',ev:'포환던지기',d:'남초5',type:'field',r:'결승',p:'am'},
+  {t:'11:45',ev:'800m',d:'여초4',type:'track',r:'결승',p:'am'},
+  {t:'11:50',ev:'800m',d:'남중',type:'track',r:'결승',p:'am'},
+  {t:'11:50',ev:'100m',d:'여중',type:'track',r:'결승',p:'am'},
+  {t:'11:55',ev:'800m',d:'여중',type:'track',r:'결승',p:'am'},
+  {t:'12:00',ev:'800m',d:'남초5',type:'track',r:'결승',p:'am'},
+  {t:'12:00',ev:'포환던지기',d:'여초5',type:'field',r:'결승',p:'am'},
+  {t:'12:00',ev:'멀리뛰기',d:'여초6',type:'field',r:'결승',p:'am'},
+  {t:'12:10',ev:'800m',d:'여초5',type:'track',r:'결승',p:'am'},
+  {t:'12:15',ev:'800m',d:'남초6',type:'track',r:'결승',p:'am'},
+  {t:'12:20',ev:'800m',d:'여초6',type:'track',r:'결승',p:'am'},
+  {t:'13:20',ev:'200m',d:'여초6',type:'track',r:'결승',p:'pm'},
+  {t:'13:30',ev:'80m',d:'남초3',type:'track',r:'결승',p:'pm'},
+  {t:'13:30',ev:'멀리뛰기',d:'남초6',type:'field',r:'결승',p:'pm'},
+  {t:'13:35',ev:'80m',d:'여초3',type:'track',r:'결승',p:'pm'},
+  {t:'13:40',ev:'100m',d:'남중',type:'track',r:'결승',p:'pm'},
+  {t:'13:50',ev:'100m',d:'남초4',type:'track',r:'결승',p:'pm'},
+  {t:'13:55',ev:'100m',d:'여초4',type:'track',r:'결승',p:'pm'},
+  {t:'14:00',ev:'100m',d:'남초5',type:'track',r:'결승',p:'pm'},
+  {t:'14:00',ev:'멀리뛰기',d:'남중',type:'field',r:'결승',p:'pm'},
+  {t:'14:00',ev:'멀리뛰기',d:'여중',type:'field',r:'결승',p:'pm'},
+  {t:'14:05',ev:'100m',d:'여초5',type:'track',r:'결승',p:'pm'},
+  {t:'14:10',ev:'100m',d:'남초6',type:'track',r:'결승',p:'pm'},
+  {t:'14:15',ev:'100m',d:'여초6',type:'track',r:'결승',p:'pm'},
+  {t:'14:25',ev:'400mR',d:'남중',type:'track',r:'결승',p:'pm'},
+  {t:'14:30',ev:'400mR',d:'여중',type:'track',r:'결승',p:'pm'},
+  {t:'14:35',ev:'400mR',d:'남초',type:'track',r:'결승',p:'pm'},
+  {t:'14:40',ev:'400mR',d:'여초',type:'track',r:'결승',p:'pm'},
+];
+let sf='all';
+function fSched(f,el){sf=f;document.querySelectorAll('.sc').forEach(c=>c.classList.remove('on'));el.classList.add('on');rSched();}
+function rSched(){
+  const rows=SCHED.filter(r=>sf==='all'||(sf==='track'&&r.type==='track')||(sf==='field'&&r.type==='field')||(sf==='am'&&r.p==='am')||(sf==='pm'&&r.p==='pm'));
+  document.getElementById('sb').innerHTML=rows.map(r=>{
+    const tt=r.type==='track'?'<span class="tag tk">트랙</span>':'<span class="tag tf">필드</span>';
+    const rt=r.r==='결승'?'<span class="tag tq">결승</span>':'<span class="tag tp">예선</span>';
+    return`<tr><td style="font-size:10px;font-weight:700;color:#185FA5;white-space:nowrap">${r.t}</td><td style="font-size:12px;color:#111827">${r.ev}<br><span style="font-size:10px;color:#6b7280">${r.d}</span></td><td>${tt}</td><td>${rt}</td></tr>`;
+  }).join('');
+}
+
+/* ── 선수 데이터 ── */
+const PLAYERS=[
+  {n:'백준서',s:'봉서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'남궁찬',s:'이서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'박승후',s:'이성초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'안지민',s:'삼례중앙초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'홍리빈',s:'용진초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'소승현',s:'봉동초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'황정윤',s:'봉동초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'박시후',s:'청완초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'한주원',s:'소양서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'최민혁',s:'이서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'장하라',s:'이성초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'김도현',s:'삼례초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'최민성',s:'구이초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'김도겸',s:'이서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'김기백',s:'상관초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'김영은',s:'소양서초',g:'초3',sx:'female',lv:'elem',ev:['80m']},{n:'김예온',s:'이서초',g:'초3',sx:'female',lv:'elem',ev:['80m']},
+  {n:'정서음',s:'삼례초',g:'초3',sx:'female',lv:'elem',ev:['80m']},{n:'신송현',s:'청완초',g:'초3',sx:'female',lv:'elem',ev:['80m']},
+  {n:'유채린',s:'봉동초',g:'초3',sx:'female',lv:'elem',ev:['80m']},{n:'김한별',s:'소양서초',g:'초3',sx:'female',lv:'elem',ev:['80m']},
+  {n:'강여름',s:'이서초',g:'초3',sx:'female',lv:'elem',ev:['80m']},{n:'한서우',s:'삼례초',g:'초3',sx:'female',lv:'elem',ev:['80m']},
+  {n:'이채야',s:'봉동초',g:'초3',sx:'female',lv:'elem',ev:['80m']},{n:'권지유',s:'봉서초',g:'초3',sx:'female',lv:'elem',ev:['80m']},
+  {n:'이승후',s:'청완초',g:'초4',sx:'male',lv:'elem',ev:['100m']},{n:'윤주완',s:'삼례동초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
+  {n:'장지웅',s:'삼우초',g:'초4',sx:'male',lv:'elem',ev:['100m']},{n:'황재성',s:'봉성초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
+  {n:'이건우',s:'이서초',g:'초4',sx:'male',lv:'elem',ev:['100m','800m']},{n:'심태연',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'민지홍',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'온태양',s:'삼례동초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
+  {n:'안지후',s:'삼례중앙초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'황호현',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'고윤성',s:'소양서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'김산',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'김바다',s:'봉성초',g:'초4',sx:'male',lv:'elem',ev:['800m']},{n:'손유준',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['800m']},
+  {n:'송도윤',s:'봉성초',g:'초4',sx:'male',lv:'elem',ev:['800m']},{n:'황예성',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['800m']},
+  {n:'박시우',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['800m']},{n:'한유빈',s:'이서초',g:'초4',sx:'male',lv:'elem',ev:['800m','멀리뛰기']},
+  {n:'권윤서',s:'용봉초',g:'초4',sx:'male',lv:'elem',ev:['멀리뛰기']},
+  {n:'이정록',s:'소양서초',g:'초4',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'조윤설',s:'삼례중앙초',g:'초4',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'심소예',s:'삼례동초',g:'초4',sx:'female',lv:'elem',ev:['100m']},{n:'이라희',s:'봉성초',g:'초4',sx:'female',lv:'elem',ev:['100m']},
+  {n:'노민하',s:'이서초',g:'초4',sx:'female',lv:'elem',ev:['100m']},{n:'유다영',s:'봉동초',g:'초4',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'주하나',s:'청완초',g:'초4',sx:'female',lv:'elem',ev:['100m']},{n:'조연서',s:'삼례동초',g:'초4',sx:'female',lv:'elem',ev:['100m']},
+  {n:'한나은',s:'봉성초',g:'초4',sx:'female',lv:'elem',ev:['100m']},{n:'이하랑',s:'봉서초',g:'초4',sx:'female',lv:'elem',ev:['100m']},
+  {n:'이소담',s:'이서초',g:'초4',sx:'female',lv:'elem',ev:['100m','800m']},{n:'김서윤',s:'봉동초',g:'초4',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'오서연',s:'이서초',g:'초4',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'김초아',s:'봉성초',g:'초4',sx:'female',lv:'elem',ev:['800m']},
+  {n:'소유라',s:'이서초',g:'초4',sx:'female',lv:'elem',ev:['800m']},{n:'김효인',s:'삼례초',g:'초4',sx:'female',lv:'elem',ev:['800m']},
+  {n:'양에스더',s:'삼례중앙초',g:'초4',sx:'female',lv:'elem',ev:['800m']},{n:'장희수',s:'봉성초',g:'초4',sx:'female',lv:'elem',ev:['800m']},
+  {n:'송유비',s:'봉서초',g:'초4',sx:'female',lv:'elem',ev:['800m']},{n:'김현지',s:'봉서초',g:'초4',sx:'female',lv:'elem',ev:['800m','멀리뛰기']},
+  {n:'이봄',s:'봉동초',g:'초4',sx:'female',lv:'elem',ev:['800m']},{n:'이승아',s:'봉동초',g:'초4',sx:'female',lv:'elem',ev:['800m']},
+  {n:'신나영',s:'용봉초',g:'초4',sx:'female',lv:'elem',ev:['멀리뛰기']},
+  {n:'김도윤',s:'이서초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},{n:'변준환',s:'이서초',g:'초5',sx:'male',lv:'elem',ev:['100m','200m']},
+  {n:'임시원',s:'소양서초',g:'초5',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'김용준',s:'삼례중앙초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},
+  {n:'김연수',s:'삼례동초',g:'초5',sx:'male',lv:'elem',ev:['100m']},{n:'이시경',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'목준수',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'천동규',s:'청완초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'안예준',s:'삼례중앙초',g:'초5',sx:'male',lv:'elem',ev:['100m','200m']},{n:'권도윤',s:'삼례동초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'이예준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'이라임',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'손희찬',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},{n:'홍지담',s:'고산초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'정시원',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['100m','높이뛰기']},{n:'최규하',s:'구이초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},
+  {n:'김민찬',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},{n:'박한결',s:'삼우초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},
+  {n:'현혜준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['200m']},{n:'최선우',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['200m']},
+  {n:'원지성',s:'이서초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},{n:'김중현',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},
+  {n:'이하준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['200m','높이뛰기']},{n:'김강준',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
+  {n:'김우현',s:'삼례초',g:'초5',sx:'male',lv:'elem',ev:['800m']},{n:'이라율',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
+  {n:'정세훈',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['800m']},{n:'조유준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
+  {n:'장시온',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['높이뛰기']},{n:'김한결',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['높이뛰기','멀리뛰기']},
+  {n:'이연우',s:'삼례중앙초',g:'초5',sx:'male',lv:'elem',ev:['멀리뛰기','포환던지기']},{n:'강민재',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['멀리뛰기']},
+  {n:'장서하',s:'이서초',g:'초5',sx:'male',lv:'elem',ev:['멀리뛰기','포환던지기']},{n:'김태우',s:'소양서초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'유동훈',s:'소양서초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},{n:'김찬우',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'신인호',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},{n:'주현제',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'전민호',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},{n:'최명진',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'김수호',s:'삼우초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},{n:'서동현',s:'삼우초',g:'초5',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'이예린',s:'고산초',g:'초5',sx:'female',lv:'elem',ev:['100m']},{n:'엄채은',s:'이서초',g:'초5',sx:'female',lv:'elem',ev:['100m','높이뛰기']},
+  {n:'김한나',s:'소양서초',g:'초5',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'한새론',s:'삼우초',g:'초5',sx:'female',lv:'elem',ev:['100m']},
+  {n:'박주은',s:'삼례중앙초',g:'초5',sx:'female',lv:'elem',ev:['100m','200m']},{n:'최윤지',s:'삼례동초',g:'초5',sx:'female',lv:'elem',ev:['100m']},
+  {n:'김수진',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'박서희',s:'구이초',g:'초5',sx:'female',lv:'elem',ev:['100m','800m']},
+  {n:'유경민',s:'삼례초',g:'초5',sx:'female',lv:'elem',ev:['100m','800m']},{n:'이시형',s:'청완초',g:'초5',sx:'female',lv:'elem',ev:['100m']},
+  {n:'김사랑',s:'소양서초',g:'초5',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'장하리',s:'이성초',g:'초5',sx:'female',lv:'elem',ev:['100m']},
+  {n:'박소희',s:'삼례동초',g:'초5',sx:'female',lv:'elem',ev:['100m']},{n:'오하랑',s:'봉서초',g:'초5',sx:'female',lv:'elem',ev:['100m','포환던지기']},
+  {n:'유서린',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['100m','800m']},{n:'박다온',s:'구이초',g:'초5',sx:'female',lv:'elem',ev:['100m']},
+  {n:'김다인',s:'이서초',g:'초5',sx:'female',lv:'elem',ev:['200m','800m']},{n:'최은서',s:'이서초',g:'초5',sx:'female',lv:'elem',ev:['200m','800m']},
+  {n:'서예진',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['200m','높이뛰기']},{n:'김하엘',s:'봉서초',g:'초5',sx:'female',lv:'elem',ev:['800m']},
+  {n:'강유연',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['800m']},{n:'최서현',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['높이뛰기','멀리뛰기']},
+  {n:'이아연',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['포환던지기']},{n:'최윤서',s:'봉동초',g:'초5',sx:'female',lv:'elem',ev:['포환던지기']},
+  {n:'정주신',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'이도율',s:'이서초',g:'초6',sx:'male',lv:'elem',ev:['100m','200m']},
+  {n:'안의영',s:'용진초',g:'초6',sx:'male',lv:'elem',ev:['100m']},{n:'김태헌',s:'삼례중앙초',g:'초6',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
+  {n:'이한희',s:'봉성초',g:'초6',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'박민서',s:'소양서초',g:'초6',sx:'male',lv:'elem',ev:['100m','포환던지기']},
+  {n:'권성용',s:'삼례초',g:'초6',sx:'male',lv:'elem',ev:['100m','높이뛰기']},{n:'정승혁',s:'봉서초',g:'초6',sx:'male',lv:'elem',ev:['100m','높이뛰기']},
+  {n:'유원욱',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['100m','800m']},{n:'유서준',s:'구이초',g:'초6',sx:'male',lv:'elem',ev:['100m','800m']},
+  {n:'권도우',s:'삼례동초',g:'초6',sx:'male',lv:'elem',ev:['200m']},{n:'이도하',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['200m','800m']},
+  {n:'남지완',s:'삼우초',g:'초6',sx:'male',lv:'elem',ev:['200m']},{n:'우장원',s:'삼례동초',g:'초6',sx:'male',lv:'elem',ev:['200m']},
+  {n:'라명성',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['200m','멀리뛰기']},{n:'김희원',s:'봉성초',g:'초6',sx:'male',lv:'elem',ev:['800m']},
+  {n:'최예준',s:'이서초',g:'초6',sx:'male',lv:'elem',ev:['800m','높이뛰기']},{n:'이솔민',s:'삼우초',g:'초6',sx:'male',lv:'elem',ev:['800m']},
+  {n:'천서겸',s:'봉서초',g:'초6',sx:'male',lv:'elem',ev:['800m','멀리뛰기']},{n:'신주원',s:'삼례초',g:'초6',sx:'male',lv:'elem',ev:['800m','멀리뛰기']},
+  {n:'장현명',s:'삼우초',g:'초6',sx:'male',lv:'elem',ev:['800m']},{n:'황도윤',s:'이서초',g:'초6',sx:'male',lv:'elem',ev:['높이뛰기','멀리뛰기']},
+  {n:'한재희',s:'삼례중앙초',g:'초6',sx:'male',lv:'elem',ev:['높이뛰기','멀리뛰기']},{n:'이지율',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['높이뛰기']},
+  {n:'고은찬',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['높이뛰기']},{n:'양다온',s:'소양서초',g:'초6',sx:'male',lv:'elem',ev:['멀리뛰기']},
+  {n:'서유준',s:'이서초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},{n:'김보성',s:'소양서초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'이승언',s:'용진초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},{n:'서효원',s:'용봉초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'김승현',s:'삼례중앙초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},{n:'박수훈',s:'봉성초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'김지범',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},{n:'주한',s:'봉동초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'국선준',s:'고산초',g:'초6',sx:'male',lv:'elem',ev:['포환던지기']},
+  {n:'김지아',s:'이서초',g:'초6',sx:'female',lv:'elem',ev:['100m','200m']},{n:'이하엘',s:'고산초',g:'초6',sx:'female',lv:'elem',ev:['100m']},
+  {n:'장예지',s:'봉서초',g:'초6',sx:'female',lv:'elem',ev:['100m','200m']},{n:'이하영',s:'삼례중앙초',g:'초6',sx:'female',lv:'elem',ev:['100m','800m']},
+  {n:'강혜현',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'김가을',s:'삼우초',g:'초6',sx:'female',lv:'elem',ev:['100m']},
+  {n:'김유경',s:'소양서초',g:'초6',sx:'female',lv:'elem',ev:['100m','멀리뛰기']},{n:'임유빈',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['100m','높이뛰기']},
+  {n:'이슬',s:'삼례동초',g:'초6',sx:'female',lv:'elem',ev:['100m']},{n:'오루이',s:'청완초',g:'초6',sx:'female',lv:'elem',ev:['100m']},
+  {n:'이하린',s:'삼례동초',g:'초6',sx:'female',lv:'elem',ev:['200m']},{n:'김승리',s:'고산초',g:'초6',sx:'female',lv:'elem',ev:['200m']},
+  {n:'성예은',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['200m','멀리뛰기']},{n:'윤수정',s:'이서초',g:'초6',sx:'female',lv:'elem',ev:['200m','높이뛰기']},
+  {n:'양시온',s:'삼례중앙초',g:'초6',sx:'female',lv:'elem',ev:['200m','800m']},{n:'이설',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['200m','높이뛰기']},
+  {n:'김세은',s:'삼례초',g:'초6',sx:'female',lv:'elem',ev:['200m','높이뛰기']},{n:'한채희',s:'용봉초',g:'초6',sx:'female',lv:'elem',ev:['800m']},
+  {n:'정유민',s:'용진초',g:'초6',sx:'female',lv:'elem',ev:['800m']},{n:'유하늘',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['800m']},
+  {n:'김은설',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['800m']},{n:'금교은',s:'구이초',g:'초6',sx:'female',lv:'elem',ev:['높이뛰기']},
+  {n:'김하엘',s:'봉서초',g:'초6',sx:'female',lv:'elem',ev:['멀리뛰기']},{n:'최하루',s:'이서초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},
+  {n:'홍하빈',s:'용진초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},{n:'박서음',s:'용봉초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},
+  {n:'이주아',s:'용봉초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},{n:'김지온',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},
+  {n:'이루다',s:'봉동초',g:'초6',sx:'female',lv:'elem',ev:['포환던지기']},
+  {n:'박건우',s:'완주중',g:'중등',sx:'male',lv:'mid',ev:['100m','멀리뛰기']},{n:'이지호',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['100m','200m']},
+  {n:'이동규',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['100m','멀리뛰기']},{n:'장보민',s:'화산중',g:'중등',sx:'male',lv:'mid',ev:['100m']},
+  {n:'정지훈',s:'용진중',g:'중등',sx:'male',lv:'mid',ev:['100m']},{n:'강다빛',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['100m','200m']},
+  {n:'김태우',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['100m','높이뛰기']},{n:'김세아',s:'완주중',g:'중등',sx:'male',lv:'mid',ev:['100m']},
+  {n:'박태수',s:'화산중',g:'중등',sx:'male',lv:'mid',ev:['100m']},{n:'최한결',s:'용진중',g:'중등',sx:'male',lv:'mid',ev:['100m']},
+  {n:'신현수',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['200m','400m']},{n:'김한울',s:'용진중',g:'중등',sx:'male',lv:'mid',ev:['200m']},
+  {n:'박은찬',s:'화산중',g:'중등',sx:'male',lv:'mid',ev:['200m']},{n:'전태윤',s:'완주중',g:'중등',sx:'male',lv:'mid',ev:['200m']},
+  {n:'김태형',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['200m','400m']},{n:'김호중',s:'완주중',g:'중등',sx:'male',lv:'mid',ev:['200m','400m']},
+  {n:'한승우',s:'용진중',g:'중등',sx:'male',lv:'mid',ev:['400m']},{n:'김재민',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['400m']},
+  {n:'홍서준',s:'화산중',g:'중등',sx:'male',lv:'mid',ev:['400m']},{n:'주하율',s:'완주중',g:'중등',sx:'male',lv:'mid',ev:['400m']},
+  {n:'최재혁',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['800m']},{n:'양시원',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['800m']},
+  {n:'이서현',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['800m']},{n:'박서진',s:'용진중',g:'중등',sx:'male',lv:'mid',ev:['800m']},
+  {n:'박주영',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['높이뛰기']},{n:'오지원',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['멀리뛰기']},
+  {n:'양경훈',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['멀리뛰기']},{n:'오상언',s:'삼우중',g:'중등',sx:'male',lv:'mid',ev:['포환던지기']},
+  {n:'장민기',s:'봉서중',g:'중등',sx:'male',lv:'mid',ev:['포환던지기']},
+  {n:'이가연',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['100m']},{n:'정아영',s:'용진중',g:'중등',sx:'female',lv:'mid',ev:['100m']},
+  {n:'김하연',s:'완주중',g:'중등',sx:'female',lv:'mid',ev:['100m','200m']},{n:'이서연',s:'화산중',g:'중등',sx:'female',lv:'mid',ev:['100m']},
+  {n:'김부민',s:'화산중',g:'중등',sx:'female',lv:'mid',ev:['100m']},{n:'최예희',s:'삼우중',g:'중등',sx:'female',lv:'mid',ev:['100m','400m']},
+  {n:'목지윤',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['100m','800m']},{n:'김나은',s:'완주중',g:'중등',sx:'female',lv:'mid',ev:['100m']},
+  {n:'김미소',s:'삼우중',g:'중등',sx:'female',lv:'mid',ev:['200m','멀리뛰기']},{n:'한은조',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['200m']},
+  {n:'임지은',s:'완주중',g:'중등',sx:'female',lv:'mid',ev:['200m','400m']},{n:'권윤아',s:'용진중',g:'중등',sx:'female',lv:'mid',ev:['200m']},
+  {n:'이지아',s:'삼우중',g:'중등',sx:'female',lv:'mid',ev:['200m','멀리뛰기']},{n:'주혜령',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['200m','멀리뛰기']},
+  {n:'정소영',s:'삼우중',g:'중등',sx:'female',lv:'mid',ev:['400m','800m']},{n:'신은영',s:'용진중',g:'중등',sx:'female',lv:'mid',ev:['800m']},
+  {n:'박해연',s:'완주중',g:'중등',sx:'female',lv:'mid',ev:['800m']},{n:'김사랑',s:'완주중',g:'중등',sx:'female',lv:'mid',ev:['800m']},
+  {n:'정예솔',s:'삼우중',g:'중등',sx:'female',lv:'mid',ev:['800m']},{n:'김리나',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['높이뛰기','멀리뛰기']},
+  {n:'강하영',s:'봉서중',g:'중등',sx:'female',lv:'mid',ev:['포환던지기']},
+];
+
+/* ── 종목 정의 ── */
+const ALL_EVENTS=[
+  {e:'80m', type:'track', grades:['초3'], sexes:['남','여']},
+  {e:'100m', type:'track', grades:['초4','초5','초6','중등'], sexes:['남','여']},
+  {e:'200m', type:'track', grades:['초5','초6','중등'], sexes:['남','여']},
+  {e:'400m', type:'track', grades:['중등'], sexes:['남','여']},
+  {e:'800m', type:'track', grades:['초4','초5','초6','중등'], sexes:['남','여']},
+  {e:'400mR', type:'track', grades:['초','중등'], sexes:['남','여']},
+  {e:'높이뛰기', type:'field', grades:['초5','초6','중등'], sexes:['남','여']},
+  {e:'멀리뛰기', type:'field', grades:['초4','초5','초6','중등'], sexes:['남','여']},
+  {e:'포환던지기', type:'field', grades:['초5','초6','중등'], sexes:['남','여']},
+];
+
+let curGrade='all', curSex='all', curEvent=null, ppSex='all';
+
+function setEF(type,val,el){
+  if(type==='g'){curGrade=val;document.querySelectorAll('#gf .fc').forEach(c=>c.classList.remove('on'));}
+  else{curSex=val;document.querySelectorAll('#sf2 .fc').forEach(c=>c.classList.remove('on'));}
+  el.classList.add('on');
+  curEvent=null;
+  document.getElementById('playerPanel').classList.remove('open');
+  renderEvGrid();
+}
+
+function gradeMatch(grades, filterG){
+  if(filterG==='all') return true;
+  if(filterG==='중등') return grades.includes('중등');
+  // 초3~초6
+  return grades.includes(filterG) || grades.includes('초');
+}
+
+function renderEvGrid(){
+  const grid=document.getElementById('evGrid');
+  const filtered=ALL_EVENTS.filter(ev=>{
+    const gOk=gradeMatch(ev.grades,curGrade);
+    const sOk=curSex==='all'||ev.sexes.includes(curSex);
+    return gOk&&sOk;
+  });
+  grid.innerHTML=filtered.map(ev=>{
+    const cnt=countPlayers(ev.e);
+    const isSelected=curEvent===ev.e;
+    const typeTag=ev.type==='track'
+      ?'<span class="ec-type ec-type-t">트랙</span>'
+      :'<span class="ec-type ec-type-f">필드</span>';
+    const gradeDesc=ev.grades.join('·');
+    return`<div class="ev-card${isSelected?' selected':''}" onclick="selectEvent('${ev.e}',this)">
+      ${typeTag}
+      <div class="ec-name">${ev.e}</div>
+      <div class="ec-meta">${gradeDesc}</div>
+      <span class="ec-count">${cnt}명</span>
+    </div>`;
+  }).join('');
+}
+
+function countPlayers(evName){
+  return PLAYERS.filter(p=>p.ev.includes(evName)).length;
+}
+
+function selectEvent(evName, cardEl){
+  const panel=document.getElementById('playerPanel');
+  if(curEvent===evName){
+    // 같은 종목 다시 탭 → 닫기
+    curEvent=null;
+    panel.classList.remove('open');
+    renderEvGrid();
+    return;
+  }
+  curEvent=evName;
+  ppSex='all';
+  document.querySelectorAll('.pp-stab').forEach(t=>t.classList.remove('on'));
+  document.querySelector('.pp-stab').classList.add('on');
+  document.getElementById('ppSearch').value='';
+  renderEvGrid();
+  document.getElementById('ppTitle').textContent=evName+' 참가 선수';
+  renderPP();
+  panel.classList.add('open');
+  // 패널로 스크롤
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+
+function setPPSex(s,el){
+  ppSex=s;
+  document.querySelectorAll('.pp-stab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  renderPP();
+}
+
+function renderPP(){
+  if(!curEvent) return;
+  const q=document.getElementById('ppSearch').value.trim().toLowerCase();
+  let list=PLAYERS.filter(p=>{
+    const evOk=p.ev.includes(curEvent);
+    const sxOk=ppSex==='all'||(ppSex==='male'&&p.sx==='male')||(ppSex==='female'&&p.sx==='female');
+    const qOk=!q||p.n.includes(q)||p.s.includes(q);
+    // grade filter
+    const gOk=curGrade==='all'||p.g===curGrade||(curGrade==='중등'&&p.g==='중등');
+    return evOk&&sxOk&&qOk&&gOk;
+  });
+  document.getElementById('ppCount').textContent=list.length+'명';
+  const el=document.getElementById('ppList');
+  if(!list.length){el.innerHTML='<div style="text-align:center;padding:18px;color:#6b7280;font-size:12px">해당 선수가 없습니다</div>';return;}
+  el.innerHTML=list.map(p=>{
+    const im=p.sx==='male';
+    const tags=p.ev.map(e=>`<span class="pet${e===curEvent?' cur':''}">${e}</span>`).join('');
+    return`<div class="pcard">
+      <div class="pav ${im?'avm':'avf'}">${p.n[0]}</div>
+      <div style="flex:1;min-width:0">
+        <div class="pname">${p.n}</div>
+        <div class="pmeta">${p.s} · ${p.g} · ${im?'남':'여'}</div>
+        <div class="pevts">${tags}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function swRec(id,el){
+  document.querySelectorAll('.rcbody').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.rctab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('rec-'+id).classList.add('on');
+  el.classList.add('on');
+}
+
+function showPg(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  el.classList.add('on');
+}
+function toggleSp(){
+  const t=document.getElementById('spt'),b=document.getElementById('spb');
+  const e=t.classList.toggle('exp');
+  b.innerHTML=e?'접기 <i class="ti ti-chevron-up"></i>':'전체 보기 <i class="ti ti-chevron-down"></i>';
+}
+function toggleOff(){
+  const l=document.getElementById('offl'),b=document.getElementById('otgl');
+  const o=l.classList.toggle('open');
+  b.classList.toggle('open',o);
+  b.querySelector('span').textContent=o?'대회 임원 접기':'대회 임원 전체 보기';
+}
+
+rSched();
+renderEvGrid();
+</script>
+</body>
+</html>
