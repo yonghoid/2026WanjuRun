@@ -148,6 +148,91 @@ nav{display:flex;background:#fff;border-bottom:1px solid #e8eaed;overflow-x:auto
 footer{background:#042C53;padding:14px 18px;text-align:center;}
 .fl2{color:#85B7EB;font-size:10px;margin-bottom:3px;}
 .fn{color:#fff;font-size:13px;font-weight:600;}
+
+/* ── 결과 탭 ── */
+.res-filter-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.res-chip{padding:5px 11px;border-radius:16px;font-size:11px;font-weight:500;border:1px solid #d1d5db;background:#fff;color:#6b7280;cursor:pointer;white-space:nowrap;}
+.res-chip.on{background:#185FA5;color:#fff;border-color:#185FA5;}
+.podium-card{background:#fff;border:1px solid #edf0f4;border-radius:12px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,0.05);}
+.podium-head{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.podium-ev{font-size:14px;font-weight:700;color:#111827;}
+.podium-sub{font-size:11px;color:#6b7280;margin-top:1px;}
+.podium-status-done{background:#dcfce7;color:#166534;font-size:10px;font-weight:600;padding:2px 8px;border-radius:6px;}
+.podium-status-wait{background:#f3f4f6;color:#6b7280;font-size:10px;font-weight:600;padding:2px 8px;border-radius:6px;}
+.podium-rows{border-top:1px solid #f0f2f5;}
+.podium-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #f9fafb;}
+.podium-row:last-child{border-bottom:none;}
+.medal{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.medal-1{background:#FEF3C7;color:#92400E;}
+.medal-2{background:#F3F4F6;color:#374151;}
+.medal-3{background:#FEF9EC;color:#78350F;}
+.res-name{font-size:13px;font-weight:600;color:#111827;}
+.res-school{font-size:11px;color:#6b7280;}
+.res-record{font-size:12px;font-weight:600;color:#185FA5;margin-left:auto;}
+.no-result-yet{text-align:center;padding:22px 14px;color:#9ca3af;font-size:12px;}
+/* ── 관리자 ── */
+.admin-fab{position:fixed;bottom:24px;right:20px;width:52px;height:52px;border-radius:50%;background:#185FA5;border:none;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 18px rgba(24,95,165,0.45);display:flex;align-items:center;justify-content:center;z-index:200;transition:transform .15s;}
+.admin-fab:active{transform:scale(.93);}
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:300;align-items:flex-end;justify-content:center;}
+.admin-overlay.open{display:flex;}
+.admin-sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:420px;max-height:93vh;overflow-y:auto;padding:6px 16px 36px;}
+.admin-handle{width:38px;height:4px;background:#e5e7eb;border-radius:2px;margin:12px auto 14px;}
+.admin-title{font-size:15px;font-weight:700;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+/* lock */
+.lock-form{display:flex;flex-direction:column;gap:10px;}
+.lock-input{border:1.5px solid #d1d5db;border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;outline:none;width:100%;letter-spacing:2px;}
+.lock-input:focus{border-color:#185FA5;}
+.admin-btn{background:#185FA5;color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;transition:background .15s;}
+.admin-btn:active{background:#0C447C;}
+.admin-btn-danger{background:#ef4444;}
+.admin-btn-danger:active{background:#b91c1c;}
+.admin-btn-secondary{background:#f3f4f6;color:#374151;}
+.admin-section-title{font-size:10px;font-weight:700;color:#9ca3af;letter-spacing:.8px;text-transform:uppercase;margin:14px 0 7px;}
+/* 종목 선택 그리드 */
+.ev-section-group{margin-bottom:10px;}
+.ev-group-label{font-size:11px;font-weight:600;color:#374151;padding:6px 4px 4px;display:flex;align-items:center;gap:5px;}
+.ev-group-label i{font-size:13px;color:#378ADD;}
+.ev-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:2px;}
+.ev-btn{padding:9px 6px;border-radius:9px;border:1.5px solid #e5e7eb;background:#fff;font-size:12px;font-weight:500;color:#374151;cursor:pointer;text-align:left;line-height:1.35;transition:all .12s;font-family:inherit;position:relative;}
+.ev-btn:active{transform:scale(.97);}
+.ev-btn.done{border-color:#dcfce7;background:#f0fdf4;}
+.ev-btn.done::after{content:"✓";position:absolute;top:5px;right:7px;font-size:10px;color:#16a34a;font-weight:700;}
+.ev-btn.selected{border-color:#185FA5;background:#185FA5;color:#fff;}
+.ev-btn.selected.done::after{color:#B5D4F4;}
+.ev-btn-name{font-weight:700;font-size:13px;}
+.ev-btn-sub{font-size:10px;opacity:.75;margin-top:1px;}
+/* 선수 선택 패널 */
+.player-pick-header{background:#185FA5;border-radius:12px 12px 0 0;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+.player-pick-title{color:#fff;font-size:13px;font-weight:700;}
+.player-pick-sub{color:#B5D4F4;font-size:11px;}
+.player-pick-list{border:1.5px solid #185FA5;border-top:none;border-radius:0 0 12px 12px;overflow:hidden;margin-bottom:12px;}
+.pick-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f0f2f5;background:#fff;transition:background .1s;}
+.pick-row:last-child{border-bottom:none;}
+.pick-row.ranked-1{background:#fffbeb;}
+.pick-row.ranked-2{background:#f9fafb;}
+.pick-row.ranked-3{background:#fefce8;}
+.pick-name{font-size:13px;font-weight:600;color:#111827;flex:1;}
+.pick-school{font-size:10px;color:#6b7280;}
+.rank-btns{display:flex;gap:4px;flex-shrink:0;}
+.rank-btn{width:32px;height:28px;border-radius:7px;border:1.5px solid #e5e7eb;background:#fff;font-size:11px;font-weight:700;color:#6b7280;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;font-family:inherit;}
+.rank-btn:active{transform:scale(.92);}
+.rank-btn.r1.active{background:#FEF3C7;border-color:#F59E0B;color:#92400E;}
+.rank-btn.r2.active{background:#F3F4F6;border-color:#9CA3AF;color:#374151;}
+.rank-btn.r3.active{background:#FEF9EC;border-color:#D97706;color:#78350F;}
+.rank-btn.r-clear{font-size:13px;color:#d1d5db;border-color:#e5e7eb;}
+.rank-btn.r-clear.has-rank{color:#ef4444;border-color:#fca5a5;}
+/* 기록 입력 섹션 */
+.record-section{background:#f8f9fb;border-radius:10px;padding:12px;border:1px solid #edf0f4;margin-bottom:10px;}
+.record-row{display:flex;align-items:center;gap:8px;padding:5px 0;}
+.record-medal{font-size:16px;width:22px;flex-shrink:0;}
+.record-name-label{font-size:12px;font-weight:600;color:#374151;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.record-input{width:100px;border:1.5px solid #d1d5db;border-radius:7px;padding:7px 8px;font-size:13px;font-family:inherit;outline:none;text-align:center;}
+.record-input:focus{border-color:#185FA5;}
+.record-unit{font-size:11px;color:#9ca3af;flex-shrink:0;}
+/* toast */
+.saved-toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;font-size:13px;padding:9px 20px;border-radius:22px;z-index:500;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;}
+.saved-toast.show{opacity:1;}
+
 </style>
 </head>
 <body>
@@ -171,6 +256,7 @@ footer{background:#042C53;padding:14px 18px;text-align:center;}
   <button class="nb" onclick="showPg('sc',this)"><i class="ti ti-calendar-event"></i>일정</button>
   <button class="nb" onclick="showPg('ev',this)"><i class="ti ti-run"></i>종목·선수</button>
   <button class="nb" onclick="showPg('ru',this)"><i class="ti ti-clipboard-list"></i>대회규칙</button>
+  <button class="nb" onclick="showPg('rs',this)"><i class="ti ti-medal"></i>결과</button>
   <button class="nb" onclick="showPg('sh',this)"><i class="ti ti-school"></i>참가교</button>
 </nav>
 
@@ -604,6 +690,86 @@ footer{background:#042C53;padding:14px 18px;text-align:center;}
   </div>
 </div>
 
+
+<!-- ════════════ 결과 ════════════ -->
+<div class="pg" id="pg-rs">
+  <div class="sec">
+    <div class="sttl"><i class="ti ti-medal"></i>종목별 입상 결과</div>
+    <!-- 필터 -->
+    <div class="res-filter-row">
+      <button class="res-chip on" onclick="setResFilter('all',this)">전체</button>
+      <button class="res-chip" onclick="setResFilter('초등',this)">초등부</button>
+      <button class="res-chip" onclick="setResFilter('중등',this)">중등부</button>
+      <button class="res-chip" onclick="setResFilter('track',this)">트랙</button>
+      <button class="res-chip" onclick="setResFilter('field',this)">필드</button>
+    </div>
+    <!-- 결과 카드 목록 -->
+    <div id="resultList"></div>
+    <div style="margin-top:10px;padding:10px;background:#f8f9fb;border-radius:8px;font-size:11px;color:#9ca3af;text-align:center">
+      결과는 경기 종료 후 순차적으로 업데이트됩니다
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ 관리자 FAB ════════════ -->
+<button class="admin-fab" onclick="openAdmin()" title="관리자 결과 입력">
+  <i class="ti ti-lock"></i>
+</button>
+
+<!-- ════════════ 관리자 시트 ════════════ -->
+<div class="admin-overlay" id="adminOverlay" onclick="overlayClick(event)">
+  <div class="admin-sheet">
+    <div class="admin-handle"></div>
+
+    <!-- 잠금 화면 -->
+    <div id="adminLock">
+      <div class="admin-title"><i class="ti ti-shield-lock" style="color:#185FA5"></i>관리자 로그인</div>
+      <div class="lock-form">
+        <input class="lock-input" type="password" id="pwInput" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')checkPw()">
+        <button class="admin-btn" onclick="checkPw()">확인</button>
+        <button class="admin-btn admin-btn-secondary" onclick="closeAdmin()">취소</button>
+      </div>
+      <div id="pwErr" style="color:#ef4444;font-size:12px;margin-top:8px;text-align:center;display:none">비밀번호가 틀렸습니다</div>
+    </div>
+
+    <!-- 입력 화면 -->
+    <div id="adminPanel" style="display:none">
+      <div class="admin-title"><i class="ti ti-pencil" style="color:#185FA5"></i>결과 입력</div>
+
+      <div class="admin-section-title">종목 선택</div>
+      <select class="entry-select" id="evSelect" onchange="loadEntryForm()"></select>
+
+      <div class="admin-section-title">입상자 입력</div>
+      <div class="entry-form" id="entryForm">
+        <div class="entry-row">
+          <label>🥇</label>
+          <input type="text" id="p1name" placeholder="이름 (학교)" oninput="autoFillSchool(1)">
+          <input type="text" id="p1record" class="entry-record" placeholder="기록">
+        </div>
+        <div class="entry-row">
+          <label>🥈</label>
+          <input type="text" id="p2name" placeholder="이름 (학교)" oninput="autoFillSchool(2)">
+          <input type="text" id="p2record" class="entry-record" placeholder="기록">
+        </div>
+        <div class="entry-row">
+          <label>🥉</label>
+          <input type="text" id="p3name" placeholder="이름 (학교)" oninput="autoFillSchool(3)">
+          <input type="text" id="p3record" class="entry-record" placeholder="기록">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="admin-btn" style="flex:1" onclick="saveResult()">저장</button>
+        <button class="admin-btn admin-btn-danger" style="flex:0 0 auto;width:80px" onclick="deleteResult()">삭제</button>
+      </div>
+      <button class="admin-btn admin-btn-secondary" style="margin-top:8px;width:100%" onclick="closeAdmin()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="saved-toast" id="toast"></div>
+
 <footer><div class="fl2">JEONBUK STATE WANJU OFFICE OF EDUCATION</div><div class="fn">전북특별자치도완주교육지원청</div></footer>
 </div>
 
@@ -939,6 +1105,7 @@ function showPg(id,el){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   document.getElementById('pg-'+id).classList.add('on');
   el.classList.add('on');
+  if(id==='rs') renderResultList();
 }
 function toggleSp(){
   const t=document.getElementById('spt'),b=document.getElementById('spb');
@@ -954,6 +1121,401 @@ function toggleOff(){
 
 rSched();
 renderEvGrid();
+
+/* ══════════════════════════════════════
+   결과 시스템 v2 — 선수 탭 순위 방식
+══════════════════════════════════════ */
+const ADMIN_PW = '2026wanju';  // ← 비밀번호 변경 가능
+const STORAGE_KEY = 'wanju2026_results_v2';
+
+// resultsData: { 'eventKey': { p1:{name,school,record}, p2:..., p3:..., ts } }
+let resultsData = {};
+
+// 현재 입력 중인 종목 상태
+let curEntryKey = null;    // 선택된 종목 key
+// rankMap: { playerIndex(PLAYERS배열idx): 1|2|3 }  — 탭할 때마다 업데이트
+let rankMap = {};
+
+// ── 종목 정의 ──
+const RESULT_EVENTS = [
+  {key:'80m-초3남',  label:'80m',       sub:'초3 남자', grade:'초등', type:'track', gf:'초3',  sf:'male'},
+  {key:'80m-초3여',  label:'80m',       sub:'초3 여자', grade:'초등', type:'track', gf:'초3',  sf:'female'},
+  {key:'100m-초4남', label:'100m',      sub:'초4 남자', grade:'초등', type:'track', gf:'초4',  sf:'male'},
+  {key:'100m-초4여', label:'100m',      sub:'초4 여자', grade:'초등', type:'track', gf:'초4',  sf:'female'},
+  {key:'800m-초4남', label:'800m',      sub:'초4 남자', grade:'초등', type:'track', gf:'초4',  sf:'male'},
+  {key:'800m-초4여', label:'800m',      sub:'초4 여자', grade:'초등', type:'track', gf:'초4',  sf:'female'},
+  {key:'멀리-초4남', label:'멀리뛰기',  sub:'초4 남자', grade:'초등', type:'field', gf:'초4',  sf:'male'},
+  {key:'멀리-초4여', label:'멀리뛰기',  sub:'초4 여자', grade:'초등', type:'field', gf:'초4',  sf:'female'},
+  {key:'100m-초5남', label:'100m',      sub:'초5 남자', grade:'초등', type:'track', gf:'초5',  sf:'male'},
+  {key:'100m-초5여', label:'100m',      sub:'초5 여자', grade:'초등', type:'track', gf:'초5',  sf:'female'},
+  {key:'200m-초5남', label:'200m',      sub:'초5 남자', grade:'초등', type:'track', gf:'초5',  sf:'male'},
+  {key:'200m-초5여', label:'200m',      sub:'초5 여자', grade:'초등', type:'track', gf:'초5',  sf:'female'},
+  {key:'800m-초5남', label:'800m',      sub:'초5 남자', grade:'초등', type:'track', gf:'초5',  sf:'male'},
+  {key:'800m-초5여', label:'800m',      sub:'초5 여자', grade:'초등', type:'track', gf:'초5',  sf:'female'},
+  {key:'높이-초5남', label:'높이뛰기',  sub:'초5 남자', grade:'초등', type:'field', gf:'초5',  sf:'male'},
+  {key:'높이-초5여', label:'높이뛰기',  sub:'초5 여자', grade:'초등', type:'field', gf:'초5',  sf:'female'},
+  {key:'멀리-초5남', label:'멀리뛰기',  sub:'초5 남자', grade:'초등', type:'field', gf:'초5',  sf:'male'},
+  {key:'멀리-초5여', label:'멀리뛰기',  sub:'초5 여자', grade:'초등', type:'field', gf:'초5',  sf:'female'},
+  {key:'포환-초5남', label:'포환던지기',sub:'초5 남자', grade:'초등', type:'field', gf:'초5',  sf:'male'},
+  {key:'포환-초5여', label:'포환던지기',sub:'초5 여자', grade:'초등', type:'field', gf:'초5',  sf:'female'},
+  {key:'100m-초6남', label:'100m',      sub:'초6 남자', grade:'초등', type:'track', gf:'초6',  sf:'male'},
+  {key:'100m-초6여', label:'100m',      sub:'초6 여자', grade:'초등', type:'track', gf:'초6',  sf:'female'},
+  {key:'200m-초6남', label:'200m',      sub:'초6 남자', grade:'초등', type:'track', gf:'초6',  sf:'male'},
+  {key:'200m-초6여', label:'200m',      sub:'초6 여자', grade:'초등', type:'track', gf:'초6',  sf:'female'},
+  {key:'800m-초6남', label:'800m',      sub:'초6 남자', grade:'초등', type:'track', gf:'초6',  sf:'male'},
+  {key:'800m-초6여', label:'800m',      sub:'초6 여자', grade:'초등', type:'track', gf:'초6',  sf:'female'},
+  {key:'높이-초6남', label:'높이뛰기',  sub:'초6 남자', grade:'초등', type:'field', gf:'초6',  sf:'male'},
+  {key:'높이-초6여', label:'높이뛰기',  sub:'초6 여자', grade:'초등', type:'field', gf:'초6',  sf:'female'},
+  {key:'멀리-초6남', label:'멀리뛰기',  sub:'초6 남자', grade:'초등', type:'field', gf:'초6',  sf:'male'},
+  {key:'멀리-초6여', label:'멀리뛰기',  sub:'초6 여자', grade:'초등', type:'field', gf:'초6',  sf:'female'},
+  {key:'포환-초6남', label:'포환던지기',sub:'초6 남자', grade:'초등', type:'field', gf:'초6',  sf:'male'},
+  {key:'포환-초6여', label:'포환던지기',sub:'초6 여자', grade:'초등', type:'field', gf:'초6',  sf:'female'},
+  {key:'400mR-초남', label:'400mR',     sub:'초등 남자', grade:'초등', type:'track', gf:'all',  sf:'male'},
+  {key:'400mR-초여', label:'400mR',     sub:'초등 여자', grade:'초등', type:'track', gf:'all',  sf:'female'},
+  {key:'100m-중남',  label:'100m',      sub:'중등 남자', grade:'중등', type:'track', gf:'중등', sf:'male'},
+  {key:'100m-중여',  label:'100m',      sub:'중등 여자', grade:'중등', type:'track', gf:'중등', sf:'female'},
+  {key:'200m-중남',  label:'200m',      sub:'중등 남자', grade:'중등', type:'track', gf:'중등', sf:'male'},
+  {key:'200m-중여',  label:'200m',      sub:'중등 여자', grade:'중등', type:'track', gf:'중등', sf:'female'},
+  {key:'400m-중남',  label:'400m',      sub:'중등 남자', grade:'중등', type:'track', gf:'중등', sf:'male'},
+  {key:'400m-중여',  label:'400m',      sub:'중등 여자', grade:'중등', type:'track', gf:'중등', sf:'female'},
+  {key:'800m-중남',  label:'800m',      sub:'중등 남자', grade:'중등', type:'track', gf:'중등', sf:'male'},
+  {key:'800m-중여',  label:'800m',      sub:'중등 여자', grade:'중등', type:'track', gf:'중등', sf:'female'},
+  {key:'400mR-중남', label:'400mR',     sub:'중등 남자', grade:'중등', type:'track', gf:'중등', sf:'male'},
+  {key:'400mR-중여', label:'400mR',     sub:'중등 여자', grade:'중등', type:'track', gf:'중등', sf:'female'},
+  {key:'높이-중남',  label:'높이뛰기',  sub:'중등 남자', grade:'중등', type:'field', gf:'중등', sf:'male'},
+  {key:'높이-중여',  label:'높이뛰기',  sub:'중등 여자', grade:'중등', type:'field', gf:'중등', sf:'female'},
+  {key:'멀리-중남',  label:'멀리뛰기',  sub:'중등 남자', grade:'중등', type:'field', gf:'중등', sf:'male'},
+  {key:'멀리-중여',  label:'멀리뛰기',  sub:'중등 여자', grade:'중등', type:'field', gf:'중등', sf:'female'},
+  {key:'포환-중남',  label:'포환던지기',sub:'중등 남자', grade:'중등', type:'field', gf:'중등', sf:'male'},
+  {key:'포환-중여',  label:'포환던지기',sub:'중등 여자', grade:'중등', type:'field', gf:'중등', sf:'female'},
+];
+
+// ── Storage ──
+async function loadResults() {
+  try {
+    const r = await window.storage.get(STORAGE_KEY);
+    resultsData = r ? JSON.parse(r.value) : {};
+  } catch(e) { resultsData = {}; }
+  renderResultList();
+}
+async function saveResultsToStorage() {
+  try { await window.storage.set(STORAGE_KEY, JSON.stringify(resultsData)); }
+  catch(e) { console.warn('storage err', e); }
+}
+
+// ── 결과 목록 렌더 (공개 탭) ──
+let resFilter = 'all';
+function setResFilter(f, el) {
+  resFilter = f;
+  document.querySelectorAll('.res-chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  renderResultList();
+}
+function renderResultList() {
+  const list = RESULT_EVENTS.filter(ev => {
+    if (resFilter === 'all') return true;
+    if (resFilter === '초등') return ev.grade === '초등';
+    if (resFilter === '중등') return ev.grade === '중등';
+    if (resFilter === 'track') return ev.type === 'track';
+    if (resFilter === 'field') return ev.type === 'field';
+    return true;
+  });
+  const el = document.getElementById('resultList');
+  el.innerHTML = list.map(ev => {
+    const r = resultsData[ev.key];
+    const isDone = r && (r.p1 || r.p2 || r.p3);
+    const typeTag = ev.type === 'track'
+      ? '<span class="tag tk" style="font-size:9px">트랙</span>'
+      : '<span class="tag tf" style="font-size:9px">필드</span>';
+    const medals = [{rank:1,icon:'🥇',cls:'medal-1',d:r?.p1},{rank:2,icon:'🥈',cls:'medal-2',d:r?.p2},{rank:3,icon:'🥉',cls:'medal-3',d:r?.p3}];
+    const rows = isDone
+      ? medals.filter(m=>m.d?.name).map(m=>`
+        <div class="podium-row">
+          <div class="medal ${m.cls}">${m.rank}</div>
+          <div style="flex:1;min-width:0">
+            <div class="res-name">${m.d.name}</div>
+            <div class="res-school">${m.d.school||''}</div>
+          </div>
+          ${m.d.record?`<div class="res-record">${m.d.record}</div>`:''}
+        </div>`).join('')
+      : '<div class="no-result-yet">⏳ 경기 대기 중</div>';
+    return `<div class="podium-card">
+      <div class="podium-head">
+        <div>
+          <div class="podium-ev">${ev.label} <span style="font-weight:400;color:#6b7280">${ev.sub}</span></div>
+          <div style="margin-top:3px">${typeTag}</div>
+        </div>
+        <span class="${isDone?'podium-status-done':'podium-status-wait'}">${isDone?'완료':'대기'}</span>
+      </div>
+      <div class="podium-rows">${rows}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════
+// 관리자
+// ══════════════════════════════════════
+let adminUnlocked = false;
+
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  if (adminUnlocked) {
+    showEvPick();
+  } else {
+    document.getElementById('adminLock').style.display = 'block';
+    document.getElementById('adminEvPick').style.display = 'none';
+    document.getElementById('adminEntry').style.display = 'none';
+    setTimeout(()=>document.getElementById('pwInput').focus(), 300);
+  }
+}
+function closeAdmin() {
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+function overlayClick(e) {
+  if (e.target === document.getElementById('adminOverlay')) closeAdmin();
+}
+function checkPw() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === ADMIN_PW) {
+    adminUnlocked = true;
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwErr').style.display = 'none';
+    // FAB 아이콘 변경
+    document.getElementById('adminFab').innerHTML = '<i class="ti ti-pencil"></i>';
+    showEvPick();
+  } else {
+    document.getElementById('pwErr').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+  }
+}
+
+// ── 종목 선택 화면 ──
+function showEvPick() {
+  document.getElementById('adminLock').style.display = 'none';
+  document.getElementById('adminEvPick').style.display = 'block';
+  document.getElementById('adminEntry').style.display = 'none';
+  renderEvPickGrid();
+}
+
+function renderEvPickGrid() {
+  // 그룹핑: 초3, 초4, 초5, 초6, 초(계주), 중등
+  const groups = [
+    { label:'초3학년', icon:'ti-run', keys: RESULT_EVENTS.filter(e=>e.gf==='초3') },
+    { label:'초4학년', icon:'ti-run', keys: RESULT_EVENTS.filter(e=>e.gf==='초4') },
+    { label:'초5학년', icon:'ti-run', keys: RESULT_EVENTS.filter(e=>e.gf==='초5') },
+    { label:'초6학년', icon:'ti-run', keys: RESULT_EVENTS.filter(e=>e.gf==='초6') },
+    { label:'초등 계주', icon:'ti-users-group', keys: RESULT_EVENTS.filter(e=>e.gf==='all') },
+    { label:'중등부',   icon:'ti-run', keys: RESULT_EVENTS.filter(e=>e.gf==='중등') },
+  ];
+  const el = document.getElementById('evPickGrid');
+  el.innerHTML = groups.map(g => {
+    if (!g.keys.length) return '';
+    const btns = g.keys.map(ev => {
+      const done = resultsData[ev.key] && (resultsData[ev.key].p1 || resultsData[ev.key].p2 || resultsData[ev.key].p3);
+      const sexIcon = ev.sf === 'male' ? '♂' : '♀';
+      return `<button class="ev-btn${done?' done':''}" onclick="openEntry('${ev.key}')">
+        <div class="ev-btn-name">${ev.label} ${sexIcon}</div>
+        <div class="ev-btn-sub">${ev.sub}</div>
+      </button>`;
+    }).join('');
+    return `<div class="ev-section-group">
+      <div class="ev-group-label"><i class="ti ${g.icon}"></i>${g.label}</div>
+      <div class="ev-btn-grid">${btns}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── 선수 선택 화면 ──
+function openEntry(key) {
+  curEntryKey = key;
+  rankMap = {};
+
+  const ev = RESULT_EVENTS.find(e=>e.key===key);
+  document.getElementById('entryEvLabel').textContent = `${ev.label} — ${ev.sub}`;
+  document.getElementById('entryEvSub').textContent = ev.grade + ' ' + ev.type;
+
+  // 저장된 결과가 있으면 rankMap 복원
+  const saved = resultsData[key];
+  if (saved) {
+    [1,2,3].forEach(rank => {
+      const p = saved['p'+rank];
+      if (p?.name) {
+        // PLAYERS에서 찾기
+        const idx = PLAYERS.findIndex(pl => pl.n === p.name && pl.s === p.school);
+        if (idx >= 0) rankMap[idx] = rank;
+      }
+    });
+  }
+
+  document.getElementById('adminEvPick').style.display = 'none';
+  document.getElementById('adminEntry').style.display = 'block';
+
+  renderPickList(ev);
+  renderRecordSection();
+}
+
+function renderPickList(ev) {
+  // 해당 종목 선수 필터
+  const evLabel = RESULT_EVENTS.find(e=>e.key===curEntryKey)?.label.replace('뛰기','뛰기').replace('던지기','던지기');
+  // 종목 이름 매핑 (RESULT_EVENTS label → PLAYERS ev array의 종목명)
+  const evNameMap = {
+    '80m':'80m','100m':'100m','200m':'200m','400m':'400m','800m':'800m',
+    '400mR':'400mR','높이뛰기':'높이뛰기','멀리뛰기':'멀리뛰기','포환던지기':'포환던지기'
+  };
+  const curEv = RESULT_EVENTS.find(e=>e.key===curEntryKey);
+  const evName = evNameMap[curEv?.label] || curEv?.label;
+
+  let filtered = PLAYERS
+    .map((p, idx) => ({p, idx}))
+    .filter(({p}) => {
+      const gradeOk = curEv.gf === 'all' ? p.lv === (curEv.grade==='초등'?'elem':'mid')
+                     : curEv.gf === '중등' ? p.g === '중등'
+                     : p.g === curEv.gf;
+      const sexOk = curEv.sf === 'male' ? p.sx === 'male' : p.sx === 'female';
+      const evOk = p.ev.includes(evName);
+      return gradeOk && sexOk && evOk;
+    });
+
+  // 400mR: 참가 선수 없으므로 해당 학년+성별 전체
+  if (!filtered.length) {
+    filtered = PLAYERS
+      .map((p, idx) => ({p, idx}))
+      .filter(({p}) => {
+        const lvOk = curEv.grade === '초등' ? p.lv === 'elem' : p.lv === 'mid';
+        const sexOk = curEv.sf === 'male' ? p.sx === 'male' : p.sx === 'female';
+        return lvOk && sexOk;
+      });
+  }
+
+  const el = document.getElementById('pickList');
+  el.innerHTML = filtered.map(({p, idx}) => {
+    const rank = rankMap[idx];
+    const rankCls = rank ? `ranked-${rank}` : '';
+    const r1cls = rank===1 ? 'active' : '';
+    const r2cls = rank===2 ? 'active' : '';
+    const r3cls = rank===3 ? 'active' : '';
+    const hasCls = rank ? 'has-rank' : '';
+    return `<div class="pick-row ${rankCls}" id="prow-${idx}">
+      <div style="flex:1;min-width:0">
+        <div class="pick-name">${p.n} ${rank ? ['','🥇','🥈','🥉'][rank] : ''}</div>
+        <div class="pick-school">${p.s}</div>
+      </div>
+      <div class="rank-btns">
+        <button class="rank-btn r1 ${r1cls}" onclick="setRank(${idx},1)">1위</button>
+        <button class="rank-btn r2 ${r2cls}" onclick="setRank(${idx},2)">2위</button>
+        <button class="rank-btn r3 ${r3cls}" onclick="setRank(${idx},3)">3위</button>
+        <button class="rank-btn r-clear ${hasCls}" onclick="clearRank(${idx})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('pickStatus').textContent =
+    Object.keys(rankMap).length > 0 ? `${Object.keys(rankMap).length}명 지정됨` : '순위를 탭해 지정하세요';
+}
+
+function setRank(playerIdx, rank) {
+  // 같은 순위가 이미 다른 선수에게 있으면 해제
+  Object.keys(rankMap).forEach(k => {
+    if (rankMap[k] === rank) delete rankMap[+k];
+  });
+  // 해당 선수에게 이미 같은 순위면 토글 해제
+  if (rankMap[playerIdx] === rank) {
+    delete rankMap[playerIdx];
+  } else {
+    rankMap[playerIdx] = rank;
+  }
+  const curEv = RESULT_EVENTS.find(e=>e.key===curEntryKey);
+  renderPickList(curEv);
+  renderRecordSection();
+}
+
+function clearRank(playerIdx) {
+  delete rankMap[playerIdx];
+  const curEv = RESULT_EVENTS.find(e=>e.key===curEntryKey);
+  renderPickList(curEv);
+  renderRecordSection();
+}
+
+function renderRecordSection() {
+  const el = document.getElementById('recordSection');
+  const ranked = [1,2,3].map(rank => {
+    const idx = Object.keys(rankMap).find(k => rankMap[+k] === rank);
+    return idx !== undefined ? {rank, playerIdx:+idx, player: PLAYERS[+idx]} : null;
+  }).filter(Boolean);
+
+  if (!ranked.length) {
+    el.innerHTML = '<div style="font-size:12px;color:#9ca3af;text-align:center;padding:4px">순위를 먼저 지정하세요</div>';
+    return;
+  }
+
+  const medals = ['','🥇','🥈','🥉'];
+  const saved = resultsData[curEntryKey];
+  el.innerHTML = ranked.map(({rank, playerIdx, player}) => {
+    const savedRec = saved?.['p'+rank]?.record || '';
+    return `<div class="record-row">
+      <span class="record-medal">${medals[rank]}</span>
+      <span class="record-name-label">${player.n} <span style="color:#9ca3af;font-weight:400">${player.s}</span></span>
+      <input class="record-input" type="text" inputmode="decimal"
+        id="rec-${playerIdx}" placeholder="기록" value="${savedRec}">
+    </div>`;
+  }).join('');
+}
+
+async function saveResult() {
+  if (!curEntryKey) return;
+  const ranked = [1,2,3].map(rank => {
+    const idx = Object.keys(rankMap).find(k => rankMap[+k] === rank);
+    if (idx === undefined) return null;
+    const p = PLAYERS[+idx];
+    const recEl = document.getElementById('rec-'+idx);
+    return { rank, name: p.n, school: p.s, record: recEl?.value.trim() || '' };
+  });
+
+  if (!ranked.filter(Boolean).length) {
+    showToast('⚠️ 순위를 먼저 지정해주세요');
+    return;
+  }
+
+  resultsData[curEntryKey] = {
+    p1: ranked[0] ? { name:ranked[0].name, school:ranked[0].school, record:ranked[0].record } : null,
+    p2: ranked[1] ? { name:ranked[1].name, school:ranked[1].school, record:ranked[1].record } : null,
+    p3: ranked[2] ? { name:ranked[2].name, school:ranked[2].school, record:ranked[2].record } : null,
+    ts: Date.now()
+  };
+
+  await saveResultsToStorage();
+  renderResultList();
+  showToast('✅ 저장되었습니다');
+  // 종목 선택으로 돌아가기
+  setTimeout(() => showEvPick(), 900);
+}
+
+async function deleteResult() {
+  if (!curEntryKey || !resultsData[curEntryKey]) {
+    showToast('저장된 결과가 없습니다');
+    return;
+  }
+  if (!confirm('이 종목 결과를 삭제할까요?')) return;
+  delete resultsData[curEntryKey];
+  rankMap = {};
+  await saveResultsToStorage();
+  renderRecordSection();
+  const curEv = RESULT_EVENTS.find(e=>e.key===curEntryKey);
+  renderPickList(curEv);
+  renderResultList();
+  showToast('삭제되었습니다');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── 초기 로드 ──
+loadResults();
+
 </script>
 </body>
 </html>
