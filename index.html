@@ -712,60 +712,65 @@ footer{background:#042C53;padding:14px 18px;text-align:center;}
 </div>
 
 <!-- ════════════ 관리자 FAB ════════════ -->
-<button class="admin-fab" onclick="openAdmin()" title="관리자 결과 입력">
+<button class="admin-fab" id="adminFab" onclick="openAdmin()" title="관리자 결과 입력">
   <i class="ti ti-lock"></i>
 </button>
 
 <!-- ════════════ 관리자 시트 ════════════ -->
 <div class="admin-overlay" id="adminOverlay" onclick="overlayClick(event)">
-  <div class="admin-sheet">
+  <div class="admin-sheet" id="adminSheet">
     <div class="admin-handle"></div>
 
-    <!-- 잠금 화면 -->
+    <!-- ① 잠금 화면 -->
     <div id="adminLock">
       <div class="admin-title"><i class="ti ti-shield-lock" style="color:#185FA5"></i>관리자 로그인</div>
       <div class="lock-form">
-        <input class="lock-input" type="password" id="pwInput" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')checkPw()">
+        <input class="lock-input" type="password" id="pwInput" placeholder="비밀번호 입력"
+          onkeydown="if(event.key==='Enter')checkPw()">
         <button class="admin-btn" onclick="checkPw()">확인</button>
         <button class="admin-btn admin-btn-secondary" onclick="closeAdmin()">취소</button>
       </div>
-      <div id="pwErr" style="color:#ef4444;font-size:12px;margin-top:8px;text-align:center;display:none">비밀번호가 틀렸습니다</div>
+      <div id="pwErr" style="color:#ef4444;font-size:12px;margin-top:8px;text-align:center;display:none">
+        비밀번호가 틀렸습니다
+      </div>
     </div>
 
-    <!-- 입력 화면 -->
-    <div id="adminPanel" style="display:none">
-      <div class="admin-title"><i class="ti ti-pencil" style="color:#185FA5"></i>결과 입력</div>
+    <!-- ② 종목 선택 화면 -->
+    <div id="adminEvPick" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="admin-title" style="margin:0"><i class="ti ti-run" style="color:#185FA5"></i>종목 선택</div>
+        <button class="admin-btn admin-btn-secondary" style="width:auto;padding:6px 12px;font-size:12px" onclick="closeAdmin()">닫기</button>
+      </div>
+      <div id="evPickGrid"></div>
+    </div>
 
-      <div class="admin-section-title">종목 선택</div>
-      <select class="entry-select" id="evSelect" onchange="loadEntryForm()"></select>
-
-      <div class="admin-section-title">입상자 입력</div>
-      <div class="entry-form" id="entryForm">
-        <div class="entry-row">
-          <label>🥇</label>
-          <input type="text" id="p1name" placeholder="이름 (학교)" oninput="autoFillSchool(1)">
-          <input type="text" id="p1record" class="entry-record" placeholder="기록">
-        </div>
-        <div class="entry-row">
-          <label>🥈</label>
-          <input type="text" id="p2name" placeholder="이름 (학교)" oninput="autoFillSchool(2)">
-          <input type="text" id="p2record" class="entry-record" placeholder="기록">
-        </div>
-        <div class="entry-row">
-          <label>🥉</label>
-          <input type="text" id="p3name" placeholder="이름 (학교)" oninput="autoFillSchool(3)">
-          <input type="text" id="p3record" class="entry-record" placeholder="기록">
+    <!-- ③ 선수 선택 + 기록 입력 화면 -->
+    <div id="adminEntry" style="display:none">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <button onclick="showEvPick()" style="background:none;border:none;cursor:pointer;color:#185FA5;font-size:22px;padding:0;line-height:1">
+          <i class="ti ti-arrow-left"></i>
+        </button>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#111827" id="entryEvLabel"></div>
+          <div style="font-size:11px;color:#6b7280" id="entryEvSub"></div>
         </div>
       </div>
-
-      <div style="display:flex;gap:8px;margin-top:14px">
-        <button class="admin-btn" style="flex:1" onclick="saveResult()">저장</button>
-        <button class="admin-btn admin-btn-danger" style="flex:0 0 auto;width:80px" onclick="deleteResult()">삭제</button>
+      <div class="player-pick-header">
+        <span class="player-pick-title">참가 선수 목록</span>
+        <span class="player-pick-sub" id="pickStatus">순위를 탭해 지정하세요</span>
+      </div>
+      <div class="player-pick-list" id="pickList"></div>
+      <div class="admin-section-title">기록 입력 <span style="font-weight:400;color:#b0b8c1">(선택사항)</span></div>
+      <div class="record-section" id="recordSection">
+        <div style="font-size:12px;color:#9ca3af;text-align:center;padding:4px">순위를 먼저 지정하세요</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="admin-btn" style="flex:1" onclick="saveResult()">💾 저장</button>
+        <button class="admin-btn admin-btn-danger" style="width:72px" onclick="deleteResult()">삭제</button>
       </div>
       <button class="admin-btn admin-btn-secondary" style="margin-top:8px;width:100%" onclick="closeAdmin()">닫기</button>
     </div>
-  </div>
-</div>
+  </div></div>
 
 <!-- Toast -->
 <div class="saved-toast" id="toast"></div>
@@ -1281,7 +1286,8 @@ function checkPw() {
     document.getElementById('pwInput').value = '';
     document.getElementById('pwErr').style.display = 'none';
     // FAB 아이콘 변경
-    document.getElementById('adminFab').innerHTML = '<i class="ti ti-pencil"></i>';
+    const fab = document.getElementById('adminFab');
+    if (fab) fab.innerHTML = '<i class="ti ti-pencil"></i>';
     showEvPick();
   } else {
     document.getElementById('pwErr').style.display = 'block';
