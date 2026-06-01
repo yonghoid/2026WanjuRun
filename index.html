@@ -854,7 +854,8 @@ function rSched(){
 
 /* ── 선수 데이터 ── */
 const PLAYERS=[
-  {n:'백준서',s:'봉서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'남궁찬',s:'이서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'백준서',s:'봉서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
+  {n:'이서진',s:'청완초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'남궁찬',s:'이서초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
   {n:'박승후',s:'이성초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'안지민',s:'삼례중앙초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
   {n:'홍리빈',s:'용진초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'소승현',s:'봉동초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
   {n:'황정윤',s:'봉동초',g:'초3',sx:'male',lv:'elem',ev:['80m']},{n:'박시후',s:'청완초',g:'초3',sx:'male',lv:'elem',ev:['80m']},
@@ -871,6 +872,7 @@ const PLAYERS=[
   {n:'장지웅',s:'삼우초',g:'초4',sx:'male',lv:'elem',ev:['100m']},{n:'황재성',s:'봉성초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
   {n:'이건우',s:'이서초',g:'초4',sx:'male',lv:'elem',ev:['100m','800m']},{n:'심태연',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
   {n:'민지홍',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'온태양',s:'삼례동초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
+  {n:'이찬',s:'상관초',g:'초4',sx:'male',lv:'elem',ev:['100m']},
   {n:'안지후',s:'삼례중앙초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'황호현',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
   {n:'고윤성',s:'소양서초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'김산',s:'봉동초',g:'초4',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},
   {n:'김바다',s:'봉성초',g:'초4',sx:'male',lv:'elem',ev:['800m']},{n:'손유준',s:'봉서초',g:'초4',sx:'male',lv:'elem',ev:['800m']},
@@ -897,11 +899,14 @@ const PLAYERS=[
   {n:'이예준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['100m','멀리뛰기']},{n:'이라임',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
   {n:'손희찬',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},{n:'홍지담',s:'고산초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
   {n:'정시원',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['100m','높이뛰기']},{n:'최규하',s:'구이초',g:'초5',sx:'male',lv:'elem',ev:['100m','800m']},
-  {n:'김민찬',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},{n:'박한결',s:'삼우초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},
+  {n:'김민찬',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['100m']},
+  {n:'김연우',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['800m']},{n:'박한결',s:'삼우초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},
   {n:'현혜준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['200m']},{n:'최선우',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['200m']},
+  {n:'서하민',s:'이성초',g:'초5',sx:'male',lv:'elem',ev:['200m']},
   {n:'원지성',s:'이서초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},{n:'김중현',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['200m','800m']},
   {n:'이하준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['200m','높이뛰기']},{n:'김강준',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
   {n:'김우현',s:'삼례초',g:'초5',sx:'male',lv:'elem',ev:['800m']},{n:'이라율',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
+  {n:'최한율',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['200m']},
   {n:'정세훈',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['800m']},{n:'조유준',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['800m']},
   {n:'장시온',s:'봉서초',g:'초5',sx:'male',lv:'elem',ev:['높이뛰기']},{n:'김한결',s:'봉동초',g:'초5',sx:'male',lv:'elem',ev:['높이뛰기','멀리뛰기']},
   {n:'이연우',s:'삼례중앙초',g:'초5',sx:'male',lv:'elem',ev:['멀리뛰기','포환던지기']},{n:'강민재',s:'봉성초',g:'초5',sx:'male',lv:'elem',ev:['멀리뛰기']},
